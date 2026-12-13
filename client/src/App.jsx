@@ -1,60 +1,83 @@
+
 import { useState } from "react";
 
+import ChatHeader from "./components/ChatHeader.jsx";
+import ChatWindow from "./components/ChatWindow.jsx";
+import MessageInput from "./components/MessageInput.jsx";
+
+import { useChat } from "./hooks/useChat.js";
+
+import "./App.css";
+
 function App() {
-  const [input, setInput] = useState("");
-  const [messages, setMessages] = useState([]);
+    const {
+        messages,
+        isLoading,
+        error,
+        sendMessage,
+        retryMessage,
+        restartConversation
+    } = useChat();
 
-  const sendMessage = async () => {
-    if (!input.trim()) return;
+    const [composerVersion, setComposerVersion] =
+        useState(0);
 
-    // Add user's message to chat, using the rest operator to copy existing messages
-    setMessages((prev) => [...prev, { sender: "user", text: input }]);
+    // Confirm before clearing an existing conversation
+    function handleRestart() {
+        if (messages.length > 1) {
+            const confirmed = window.confirm(
+                "Restart this conversation? Your current conversation will be cleared."
+            );
 
-    // Send to backend through the API route /api/message which has an endpoint set up
-    const response = await fetch("http://localhost:3001/api/message", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ text: input }),
-    });
+            if (!confirmed) {
+                return;
+            }
+        }
 
-    // Get the response data, await means it is an asynchronous operation
-    const data = await response.json();
+        restartConversation();
 
-    // Add server reply, again we are using the rest operator to copy existing messages
-    // then we are using the data from the server response which tells us who the sender is and the message
-    setMessages((prev) => [...prev, { sender: "bot", text: data.message }]);
+        // Clear any unsent text in the composer
+        setComposerVersion((version) => version + 1);
+    }
 
-    //this clears the input box after sending
-    setInput("");
-  };
+    return (
+        <main className="app">
 
-  return (
-    <div className="chatbox">
-      <h1>Basic Chatbot</h1>
-      <div className="message-container">
-        {/* Render each message in the messages array */}
-        {/* I'm doing a map over the messages array to create a div for each message */}
-        {/* And then the other key aspect is, I'm aligning the text based on who the sender is */}
+            {/* Application header */}
+            <ChatHeader
+                onRestart={handleRestart}
+            />
 
-        {messages.map((m, i) => (
-          <div>
-            <strong>{m.sender === "user" ? "You" : "Bot"}:</strong> {m.text}
-          </div>
-        ))}
-      </div>
+            {/* Conversation history */}
+            <ChatWindow
+                messages={messages}
+                onSuggestionSelect={sendMessage}
+                suggestionsDisabled={isLoading}
+                isLoading={isLoading}
+                error={error}
+                onRetry={retryMessage}
+            />
 
-      <div className="input-container">
-        <input
-          type="text"
-          placeholder="Type a message..."
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-          className="input-box"
-        />
-        <button onClick={sendMessage}>Send</button>
-      </div>
-    </div>
-  );
+            {/* Message composer */}
+            <footer className="chat-footer">
+
+                <MessageInput
+                    key={composerVersion}
+                    onSend={sendMessage}
+                    disabled={isLoading}
+                />
+
+                <p className="simulation-disclosure">
+                    Educational simulation inspired by
+                    Barack Obama's public communication
+                    style. Responses are not authentic
+                    quotations.
+                </p>
+
+            </footer>
+
+        </main>
+    );
 }
 
 export default App;
