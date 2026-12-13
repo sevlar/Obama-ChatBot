@@ -1,0 +1,97 @@
+
+{
+    "historical": {
+        "default": [
+            "{facts}",
+            "{opening} {facts}",
+            "{facts}\n\n{followUp}"
+        ],
+        "explanation": [
+            "{opening} {facts}",
+            "{facts}\n\n{followUp}"
+        ],
+        "historical_question": [
+            "{facts}",
+            "{opening} {facts}"
+        ],
+        "achievements": [
+            "{opening} {facts}",
+            "{facts}\n\n{followUp}"
+        ],
+        "challenges": [
+            "{opening} {facts}",
+            "{facts}\n\n{followUp}"
+        ],
+        "biography": [
+            "{facts}",
+            "{opening} {facts}"
+        ],
+        "follow_up": [
+            "{facts}",
+            "{facts}\n\n{followUp}"
+        ]
+    },
+    "general": {
+        "default": [
+            "{response}",
+            "{response}\n\n{followUp}"
+        ],
+        "greeting": [
+            "{response}"
+        ],
+        "farewell": [
+            "{response}"
+        ],
+        "gratitude": [
+            "{response}"
+        ],
+        "advice": [
+            "{response}",
+            "{response}\n\n{followUp}"
+        ],
+        "everyday_conversation": [
+            "{response}",
+            "{response}\n\n{followUp}"
+        ]
+    },
+    "clarification": {
+        "multipleTopics": [
+            "There are a couple of different subjects we could explore there. Would you like to start with {topicOne} or {topicTwo}?",
+            "Both {topicOne} and {topicTwo} are worth discussing. Which would you like to focus on first?"
+        ],
+        "singleTopic": [
+            "I'd be happy to discuss {topic}. What specifically would you like to know?",
+            "There's quite a bit we could explore about {topic}. Is there a particular aspect you're interested in?"
+        ]
+    },
+    "unfamiliarFactual": [
+        "Well, that's an interesting question. I don't have enough reliable information to give you an accurate answer, and I wouldn't want to mislead you. What interests you most about it?",
+        "That's a subject beyond the information available to me. Rather than speculate, I'd be interested to hear what you're trying to understand.",
+        "I don't have enough information to answer that with confidence. But curiosity is a good place to start. What led you to that question?"
+    ],
+    "fallback": [
+        "You know, I'd be interested to hear a little more about that. What's on your mind?",
+        "That's interesting. Tell me a little more about what you're thinking.",
+        "Well, let's explore that a little further. What would you like to discuss?",
+        "Every conversation starts somewhere. Tell me more about what interests you."
+    ],
+    "historicalFollowUps": {
+        "default": [
+            "Would you like to explore that in more detail?",
+            "Is there a particular aspect you'd like to discuss further?",
+            "Would you like to hear more about the historical context?"
+        ],
+        "achievements": [
+            "Would you like to explore the impact of those achievements?",
+            "Would you like to discuss another achievement?"
+        ],
+        "challenges": [
+            "Would you like to understand more about those challenges?",
+            "Would you like to explore how those difficulties were addressed?"
+        ],
+        "explanation": [
+            "Would you like me to explain any particular part in more detail?",
+            "Would you like to explore the background behind that?"
+        ]
+    }
+}
