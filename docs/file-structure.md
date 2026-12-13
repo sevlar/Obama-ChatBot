@@ -37,6 +37,7 @@ Obama-ChatBot/
 │   │   ├── responseBuilder.js
 │   │   └── fallbackHandler.js
 │   ├── data/
+│   │   ├── generalConversation.json
 │   │   ├── knowledge.json
 │   │   ├── intents.json
 │   │   ├── topics.json
@@ -98,7 +99,7 @@ Obama-ChatBot/
 | knowledgeRetriever.js | Retrieve curated facts and source IDs. |
 | personalityEngine.js | Select applicable communication rules. |
 | responseBuilder.js | Assemble factual and stylistic content. |
-| fallbackHandler.js | Clarify or handle unsupported requests. |
+| fallbackHandler.js | Provide natural clarification and general conversational recovery without rejecting low-scoring messages. |
 | validateMessage.js | Validate incoming data. |
 | errorHandler.js | Return consistent safe errors. |
 
@@ -106,6 +107,7 @@ Obama-ChatBot/
 
 | File | Purpose |
 |---|---|
+| generalConversation.json | Everyday conversational patterns and general response strategies. |
 | knowledge.json | Curated historical facts and events. |
 | intents.json | Intent patterns and weights. |
 | topics.json | Topics, aliases and relationships. |
