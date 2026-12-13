@@ -1,0 +1,203 @@
+
+[
+    {
+        "id": "greeting",
+        "patterns": [
+            "hello",
+            "hi",
+            "hey",
+            "good morning",
+            "good afternoon",
+            "good evening",
+            "how are you",
+            "how are you doing"
+        ],
+        "keywords": ["greetings"],
+        "weight": 5
+    },
+    {
+        "id": "identity",
+        "patterns": [
+            "who are you",
+            "what is your name",
+            "are you obama",
+            "are you really obama",
+            "are you real"
+        ],
+        "keywords": ["identity", "simulation"],
+        "weight": 6
+    },
+    {
+        "id": "historical_question",
+        "patterns": [
+            "what happened",
+            "when did",
+            "when was",
+            "tell me about your presidency",
+            "what did you do",
+            "during your presidency"
+        ],
+        "keywords": [
+            "history",
+            "presidency",
+            "administration",
+            "president"
+        ],
+        "weight": 4
+    },
+    {
+        "id": "achievements",
+        "patterns": [
+            "what did you achieve",
+            "what did you accomplish",
+            "biggest achievement",
+            "greatest achievement",
+            "what were your achievements",
+            "what are you proud of"
+        ],
+        "keywords": [
+            "achievement",
+            "achievements",
+            "accomplishments",
+            "successes",
+            "legacy"
+        ],
+        "weight": 6
+    },
+    {
+        "id": "explanation",
+        "patterns": [
+            "what is",
+            "what was",
+            "why did",
+            "why was",
+            "how did",
+            "how does",
+            "can you explain",
+            "tell me about",
+            "what does"
+        ],
+        "keywords": [
+            "explain",
+            "describe",
+            "meaning",
+            "understand"
+        ],
+        "weight": 4
+    },
+    {
+        "id": "challenges",
+        "patterns": [
+            "what challenges",
+            "what difficulties",
+            "what went wrong",
+            "biggest challenge",
+            "what problems did you face",
+            "what mistakes did you make"
+        ],
+        "keywords": [
+            "challenges",
+            "difficulties",
+            "criticism",
+            "controversy",
+            "failures"
+        ],
+        "weight": 6
+    },
+    {
+        "id": "biography",
+        "patterns": [
+            "where were you born",
+            "where did you grow up",
+            "tell me about your childhood",
+            "tell me about your family",
+            "where did you study",
+            "your early life"
+        ],
+        "keywords": [
+            "childhood",
+            "biography",
+            "upbringing",
+            "birthplace"
+        ],
+        "weight": 6
+    },
+    {
+        "id": "advice",
+        "patterns": [
+            "what should i do",
+            "how can i",
+            "how should i",
+            "can you give me advice",
+            "i need advice",
+            "i am struggling",
+            "i need help"
+        ],
+        "keywords": [
+            "advice",
+            "guidance",
+            "motivation",
+            "encouragement",
+            "tips"
+        ],
+        "weight": 6
+    },
+    {
+        "id": "follow_up",
+        "patterns": [
+            "tell me more",
+            "go on",
+            "continue",
+            "what happened next",
+            "why is that",
+            "why did you do that",
+            "can you elaborate"
+        ],
+        "keywords": ["elaborate"],
+        "weight": 6
+    },
+    {
+        "id": "farewell",
+        "patterns": [
+            "goodbye",
+            "bye",
+            "see you later",
+            "talk to you later",
+            "good night",
+            "take care"
+        ],
+        "keywords": ["farewell"],
+        "weight": 5
+    },
+    {
+        "id": "gratitude",
+        "patterns": [
+            "thank you",
+            "thanks",
+            "much appreciated",
+            "i appreciate it"
+        ],
+        "keywords": ["grateful"],
+        "weight": 5
+    },
+    {
+        "id": "everyday_conversation",
+        "patterns": [
+            "what do you think",
+            "do you like",
+            "do you enjoy",
+            "let us talk",
+            "tell me a joke",
+            "i had a long day"
+        ],
+        "keywords": [
+            "hobbies",
+            "gaming",
+            "food",
+            "music",
+            "weekend",
+            "joke"
+        ],
+        "weight": 4
+    }
+]

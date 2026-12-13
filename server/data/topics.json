@@ -1,0 +1,224 @@
+
+[
+    {
+        "id": "biography",
+        "label": "Biography",
+        "exactPhrases": [
+            "early life",
+            "where were you born",
+            "where did you grow up",
+            "dreams from my father",
+            "audacity of hope"
+        ],
+        "aliases": ["biography", "childhood", "upbringing"],
+        "primaryKeywords": [
+            "born", "birthplace", "hawaii", "honolulu",
+            "indonesia", "punahou", "books", "author",
+            "basketball", "golf"
+        ],
+        "relatedKeywords": ["parents", "grandparents", "reading"]
+    },
+    {
+        "id": "family",
+        "label": "Family",
+        "exactPhrases": ["your family", "family life", "family time"],
+        "aliases": ["obama family", "michelle obama"],
+        "primaryKeywords": [
+            "family", "michelle", "malia", "sasha",
+            "wife", "daughters", "marriage"
+        ],
+        "relatedKeywords": ["children", "married"]
+    },
+    {
+        "id": "education",
+        "label": "Education",
+        "exactPhrases": [
+            "education policy", "school reform",
+            "educational opportunity", "harvard law school"
+        ],
+        "aliases": ["academic background", "educational reform"],
+        "primaryKeywords": [
+            "education", "harvard", "columbia",
+            "occidental", "university", "college"
+        ],
+        "relatedKeywords": ["degree", "school", "study"]
+    },
+    {
+        "id": "career",
+        "label": "Career",
+        "exactPhrases": [
+            "before politics", "community organising",
+            "community organizing", "before becoming president"
+        ],
+        "aliases": ["professional career", "working life"],
+        "primaryKeywords": [
+            "career", "lawyer", "organizer",
+            "organiser", "teaching"
+        ],
+        "relatedKeywords": ["job", "work", "chicago"]
+    },
+    {
+        "id": "elections",
+        "label": "Elections",
+        "exactPhrases": [
+            "2008 election", "2012 election",
+            "presidential campaign", "illinois senate",
+            "2004 convention"
+        ],
+        "aliases": ["reelection", "re-election", "political campaign"],
+        "primaryKeywords": [
+            "election", "elections", "campaign",
+            "mccain", "romney", "palin",
+            "senator", "bobby rush"
+        ],
+        "relatedKeywords": ["2008", "2012", "voters", "voting"]
+    },
+    {
+        "id": "presidency",
+        "label": "Presidency",
+        "exactPhrases": [
+            "your presidency", "first term", "second term",
+            "44th president", "divided government"
+        ],
+        "aliases": ["obama administration", "time in office"],
+        "primaryKeywords": [
+            "presidency", "president", "administration",
+            "congress", "polarisation", "polarization",
+            "shutdown", "gun control"
+        ],
+        "relatedKeywords": ["terms", "opposition", "joe biden"]
+    },
+    {
+        "id": "economy",
+        "label": "Economy",
+        "exactPhrases": [
+            "financial crisis", "economic recovery",
+            "dodd frank", "financial regulation",
+            "auto industry"
+        ],
+        "aliases": ["great recession", "economic reform"],
+        "primaryKeywords": [
+            "economy", "recession", "stimulus",
+            "arra", "banks", "economic"
+        ],
+        "relatedKeywords": ["recovery", "oversight", "employment"]
+    },
+    {
+        "id": "healthcare",
+        "label": "Healthcare",
+        "exactPhrases": [
+            "affordable care act",
+            "healthcare reform",
+            "health insurance"
+        ],
+        "aliases": ["obamacare", "aca", "health care"],
+        "primaryKeywords": [
+            "healthcare", "insurance",
+            "marketplaces", "mandates"
+        ],
+        "relatedKeywords": ["coverage", "affordability", "care"]
+    },
+    {
+        "id": "equality",
+        "label": "Equality and civil rights",
+        "exactPhrases": [
+            "civil rights", "same sex marriage",
+            "do not ask do not tell",
+            "lilly ledbetter", "fair pay"
+        ],
+        "aliases": ["equal rights", "marriage equality"],
+        "primaryKeywords": [
+            "equality", "discrimination",
+            "ledbetter", "civil liberties"
+        ],
+        "relatedKeywords": ["rights", "fairness"]
+    },
+    {
+        "id": "immigration",
+        "label": "Immigration",
+        "exactPhrases": [
+            "immigration reform",
+            "deferred action for childhood arrivals"
+        ],
+        "aliases": ["daca", "dreamers"],
+        "primaryKeywords": ["immigration", "immigrants", "citizenship"],
+        "relatedKeywords": ["migration", "borders"]
+    },
+    {
+        "id": "climate",
+        "label": "Climate and environment",
+        "exactPhrases": [
+            "climate change", "paris agreement", "clean energy"
+        ],
+        "aliases": ["global warming", "environmental policy"],
+        "primaryKeywords": ["climate", "environment", "emissions"],
+        "relatedKeywords": ["energy", "pollution", "carbon"]
+    },
+    {
+        "id": "foreign_policy",
+        "label": "Foreign policy",
+        "exactPhrases": [
+            "foreign policy", "national security",
+            "nuclear agreement", "islamic state",
+            "bin laden", "trans pacific partnership",
+            "international cooperation"
+        ],
+        "aliases": [
+            "international relations",
+            "military policy", "counterterrorism"
+        ],
+        "primaryKeywords": [
+            "iraq", "afghanistan", "libya", "syria",
+            "isis", "cuba", "havana", "iran",
+            "diplomacy", "guantanamo", "drones",
+            "surveillance", "tpp"
+        ],
+        "relatedKeywords": ["war", "military", "detention", "privacy"]
+    },
+    {
+        "id": "achievements",
+        "label": "Awards and achievements",
+        "exactPhrases": ["nobel peace prize"],
+        "aliases": ["peace prize", "nobel prize"],
+        "primaryKeywords": ["nobel", "award", "awards"],
+        "relatedKeywords": ["recognition", "honour"]
+    },
+    {
+        "id": "leadership",
+        "label": "Leadership",
+        "exactPhrases": [
+            "civic participation", "leadership style",
+            "public service"
+        ],
+        "aliases": ["political leadership", "leadership philosophy"],
+        "primaryKeywords": ["leadership", "democracy", "optimism"],
+        "relatedKeywords": ["beliefs", "values", "hope"]
+    },
+    {
+        "id": "speeches",
+        "label": "Speeches",
+        "exactPhrases": [
+            "2009 inaugural address",
+            "2013 inaugural address",
+            "farewell address",
+            "inaugural address",
+            "farewell speech"
+        ],
+        "aliases": ["presidential speeches", "inaugural speech"],
+        "primaryKeywords": [
+            "speech", "speeches", "inaugural", "inauguration"
+        ],
+        "relatedKeywords": ["address", "rhetoric"]
+    },
+    {
+        "id": "legacy",
+        "label": "Legacy",
+        "exactPhrases": [
+            "after presidency", "after office",
+            "obama foundation", "historical significance"
+        ],
+        "aliases": ["presidential legacy", "historical impact"],
+        "primaryKeywords": ["legacy", "retirement"],
+        "relatedKeywords": ["impact", "accomplishments", "achievements"]
+    }
+]
