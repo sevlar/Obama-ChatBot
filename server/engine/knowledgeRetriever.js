@@ -49,9 +49,6 @@ const generalIntents = new Set([
 
 /**
  * Retrieves a historical record by its unique ID.
- *
- * @param {string} id - Historical record ID.
- * @returns {object|null} Matching historical record.
  */
 export function getRecordById(id) {
     return knowledgeById.get(id) ?? null;
@@ -59,9 +56,6 @@ export function getRecordById(id) {
 
 /**
  * Resolves source IDs into their original source objects.
- *
- * @param {string[]} sourceIds - Source reference IDs.
- * @returns {object[]} Unique matching sources.
  */
 export function resolveSources(sourceIds = []) {
     return [...new Set(sourceIds)]
@@ -72,9 +66,6 @@ export function resolveSources(sourceIds = []) {
 /**
  * Retrieves related historical records without
  * automatically including their facts in a response.
- *
- * @param {object} record - Historical record.
- * @returns {object[]} Related historical records.
  */
 export function getRelatedRecords(record) {
     return [...new Set(record?.relatedRecords ?? [])]
@@ -84,11 +75,6 @@ export function getRelatedRecords(record) {
 
 /**
  * Scores an individual historical record.
- *
- * @param {string} message - User message.
- * @param {string} intent - Classified intent.
- * @param {object} record - Historical knowledge record.
- * @returns {object} Record and relevance information.
  */
 export function scoreRecord(message, intent, record) {
     let score = 0;
@@ -157,10 +143,6 @@ export function scoreRecord(message, intent, record) {
 /**
  * Matches general conversation patterns against
  * the message and classified intent.
- *
- * @param {string} message - User message.
- * @param {string} intent - Classified intent.
- * @returns {object[]} Ranked conversation patterns.
  */
 export function retrieveGeneralConversation(
     message,
@@ -198,22 +180,214 @@ export function retrieveGeneralConversation(
 }
 
 /**
+ * Determines the intended direction of a
+ * contextual follow-up question.
+ */
+export function resolveContextualIntent(
+    message,
+    originalIntent
+) {
+    const challengePhrases = [
+        "challenge",
+        "challenges",
+        "difficulties",
+        "obstacles",
+        "problems"
+    ];
+
+    const outcomePhrases = [
+        "outcome",
+        "outcomes",
+        "results",
+        "achievements",
+        "impact",
+        "benefits"
+    ];
+
+    const explanationPhrases = [
+        "objective",
+        "objectives",
+        "purpose",
+        "goals",
+        "how did it work",
+        "why was it important"
+    ];
+
+    if (
+        challengePhrases.some(phrase =>
+            containsPhrase(message, phrase)
+        )
+    ) {
+        return "challenges";
+    }
+
+    if (
+        outcomePhrases.some(phrase =>
+            containsPhrase(message, phrase)
+        )
+    ) {
+        return "achievements";
+    }
+
+    if (
+        explanationPhrases.some(phrase =>
+            containsPhrase(message, phrase)
+        )
+    ) {
+        return "explanation";
+    }
+
+    if (
+        [
+            "unknown",
+            "everyday_conversation"
+        ].includes(originalIntent)
+    ) {
+        return "follow_up";
+    }
+
+    return originalIntent;
+}
+
+/**
+ * Scores historical records using conversational
+ * context in addition to existing relevance evidence.
+ */
+export function scoreContextualRecord(
+    message,
+    intent,
+    record,
+    context = {}
+) {
+    const result = scoreRecord(
+        message,
+        intent,
+        record
+    );
+
+    const previousIds = new Set(
+        Array.isArray(context?.lastRecordIds)
+            ? context.lastRecordIds
+            : []
+    );
+
+    const relatedIds = new Set(
+        [...previousIds]
+            .map(getRecordById)
+            .filter(Boolean)
+            .flatMap(previousRecord =>
+                previousRecord.relatedRecords ?? []
+            )
+    );
+
+    let contextScore = 0;
+
+    const previouslyDiscussed =
+        previousIds.has(record.id);
+
+    const relatedToPrevious =
+        relatedIds.has(record.id);
+
+    const expansionPhrases = [
+        "tell me more",
+        "more detail",
+        "explain further",
+        "explain more",
+        "elaborate",
+        "more about it",
+        "more about that"
+    ];
+
+    const isExpansion = expansionPhrases.some(
+        phrase => containsPhrase(message, phrase)
+    );
+
+    // Prefer related information when expanding
+    // an existing historical discussion.
+    if (relatedToPrevious && !previouslyDiscussed) {
+        contextScore += isExpansion ? 4 : 1;
+    }
+
+    // Avoid unnecessary repetition during expansion.
+    if (isExpansion && previouslyDiscussed) {
+        contextScore -= 2;
+    }
+
+    // Prioritise the requested historical direction.
+    if (
+        intent === "challenges" &&
+        record.subtopic.includes("challenges")
+    ) {
+        contextScore += 5;
+    }
+
+    if (
+        intent === "achievements" &&
+        record.subtopic === "outcomes"
+    ) {
+        contextScore += 5;
+    }
+
+    if (
+        intent === "explanation" &&
+        record.subtopic === "objectives"
+    ) {
+        contextScore += 5;
+    }
+
+    return {
+        ...result,
+        score: result.score + contextScore,
+        contextScore,
+        previouslyDiscussed,
+        relatedToPrevious
+    };
+}
+
+/**
  * Retrieves relevant historical records and sources.
  *
- * This function does not generate a response.
- * Empty results indicate that another conversational
- * strategy is required.
- *
- * @param {string} message - Original user message.
- * @param {object} options - Optional retrieval settings.
- * @returns {object} Structured retrieval results.
+ * Supports both independent messages and
+ * contextual conversational follow-ups.
  */
 export function retrieveKnowledge(
     message,
     options = {}
 ) {
-    const intent = classifyIntent(message);
-    const topic = matchTopics(message);
+    const context = options.context ?? null;
+
+    const classifiedIntent = classifyIntent(message);
+
+    const topic = matchTopics(message, context);
+
+    const isContextual = topic.contextual === true;
+
+    const protectedIntents = [
+        "greeting",
+        "farewell",
+        "gratitude",
+        "advice",
+        "identity"
+    ];
+
+    const effectiveIntent =
+        isContextual &&
+        !protectedIntents.includes(classifiedIntent.intent)
+            ? resolveContextualIntent(
+                message,
+                classifiedIntent.intent
+            )
+            : classifiedIntent.intent;
+
+    const intent =
+        effectiveIntent === classifiedIntent.intent
+            ? classifiedIntent
+            : {
+                ...classifiedIntent,
+                intent: effectiveIntent,
+                originalIntent: classifiedIntent.intent,
+                contextual: true
+            };
 
     const generalMatches = retrieveGeneralConversation(
         message,
@@ -233,6 +407,10 @@ export function retrieveKnowledge(
     // Everyday messages should not automatically
     // become historical discussions.
     if (generalIntents.has(intent.intent)) {
+        return result;
+    }
+
+    if (intent.intent === "identity") {
         return result;
     }
 
@@ -257,18 +435,30 @@ export function retrieveKnowledge(
         return result;
     }
 
-    // Weak thematic matches alone do not establish
-    // that historical information answers the question.
-    if (topic.score < 3) {
+    // Weak explicit matches retain existing behaviour.
+    // Recognised contextual matches can retrieve knowledge.
+    if (topic.score < 3 && !isContextual) {
         return result;
     }
 
     const rankedRecords = knowledge
         .filter(record => record.topic === topic.topic)
         .map(record =>
-            scoreRecord(message, intent.intent, record)
+            isContextual
+                ? scoreContextualRecord(
+                    message,
+                    intent.intent,
+                    record,
+                    context
+                )
+                : scoreRecord(
+                    message,
+                    intent.intent,
+                    record
+                )
         )
         .filter(item =>
+            isContextual ||
             item.matchedKeywords.length > 0 ||
             item.subtopicMatched
         )

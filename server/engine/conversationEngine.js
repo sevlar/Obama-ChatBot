@@ -12,6 +12,15 @@ import {
     handleFallback
 } from "./fallbackHandler.js";
 
+import {
+    getContext,
+    updateContext
+} from "./contextManager.js";
+
+import {
+    generateSuggestions
+} from "./suggestionEngine.js";
+
 /**
  * Determines how many historical records should be
  * retrieved to support the requested response depth.
@@ -52,37 +61,18 @@ export function isValidResponse(response) {
 }
 
 /**
- * Coordinates the complete conversational process.
- *
- * Historical relevance determines the response pathway,
- * not whether the user receives a response.
- *
- * @param {string} message - User message.
- * @param {object} options - Response settings.
- * @returns {object} Constructed chatbot response.
+ * Constructs a response using the available knowledge
+ * and optional conversational context.
  */
-export function generateResponse(
-    message,
-    options = {}
+function constructResponse(
+    text,
+    context,
+    responseOptions
 ) {
-    const {
-        random = Math.random,
-        includeFollowUp = true,
-        previousOpening = ""
-    } = options;
-
-    const text = typeof message === "string"
-        ? message.trim()
-        : "";
-
-    const responseOptions = {
-        random,
-        includeFollowUp,
-        previousOpening
-    };
-
     // Retrieve the initial conversational analysis.
-    let retrieval = retrieveKnowledge(text);
+    let retrieval = retrieveKnowledge(text, {
+        context
+    });
 
     // Identity questions must always disclose that
     // the chatbot is an educational simulation.
@@ -101,11 +91,12 @@ export function generateResponse(
             text
         );
 
-        // Retrieve additional relevant records when
-        // a more detailed response is requested.
+        // Preserve context when retrieving additional
+        // records for more detailed responses.
         if (recordLimit > 1) {
             retrieval = retrieveKnowledge(text, {
-                limit: recordLimit
+                limit: recordLimit,
+                context
             });
         }
 
@@ -139,4 +130,86 @@ export function generateResponse(
         retrieval,
         responseOptions
     );
+}
+
+/**
+ * Coordinates the complete conversational process.
+ *
+ * Historical relevance determines the response pathway,
+ * not whether the user receives a response.
+ *
+ * Supports independent messages and session-based
+ * conversations.
+ *
+ * @param {string} message - User message.
+ * @param {object} options - Response settings.
+ * @returns {object} Constructed chatbot response.
+ */
+export function generateResponse(
+    message,
+    options = {}
+) {
+    const {
+        random = Math.random,
+        includeFollowUp = true,
+        previousOpening = "",
+        sessionId = null,
+        includeSuggestions = true,
+        suggestionLimit = 3
+    } = options;
+
+    const text = typeof message === "string"
+        ? message.trim()
+        : "";
+
+    // Retrieve existing session context when available.
+    const context =
+        typeof sessionId === "string"
+            ? getContext(sessionId)
+            : null;
+
+    const responseOptions = {
+        random,
+        includeFollowUp,
+        previousOpening:
+            context?.lastOpening || previousOpening
+    };
+
+    // Generate the response using the available context.
+    const response = constructResponse(
+        text,
+        context,
+        responseOptions
+    );
+
+    // Store completed interactions in valid sessions.
+    // Stateless requests do not create session data.
+    if (
+        context &&
+        text.length > 0 &&
+        isValidResponse(response)
+    ) {
+        updateContext(
+            sessionId,
+            text,
+            response
+        );
+    }
+
+    // Generate optional conversational branches.
+const suggestions = includeSuggestions
+    ? generateSuggestions(
+        response,
+        context,
+        {
+            limit: suggestionLimit,
+            currentMessage: text
+        }
+    )
+    : [];
+
+return {
+    ...response,
+    suggestions
+};
 }

@@ -22,7 +22,14 @@
             "what is your name",
             "are you obama",
             "are you really obama",
-            "are you real"
+            "are you real",
+            "are you barack obama",
+            "are you the real barack obama",
+            "are you the real obama",
+            "are you really obama",
+            "are you really barack obama",
+            "are you actually obama",
+            "are you actually barack obama"
         ],
         "keywords": ["identity", "simulation"],
         "weight": 6
