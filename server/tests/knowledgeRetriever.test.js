@@ -8,7 +8,9 @@ import {
     getRelatedRecords,
     scoreRecord,
     retrieveGeneralConversation,
-    retrieveKnowledge
+    retrieveKnowledge,
+    resolveContextualIntent,
+    scoreContextualRecord
 } from "../engine/knowledgeRetriever.js";
 
 test("Retrieves a historical record by ID", () => {
@@ -277,3 +279,351 @@ test("Non-string input is handled safely", () => {
 
     assert.equal(result.mode, "general");
 });
+
+
+test("Resolves contextual challenge intent", () => {
+    assert.equal(
+        resolveContextualIntent(
+            "What were the challenges?",
+            "follow_up"
+        ),
+        "challenges"
+    );
+});
+
+test("Resolves contextual outcome intent", () => {
+    assert.equal(
+        resolveContextualIntent(
+            "What were the outcomes?",
+            "follow_up"
+        ),
+        "achievements"
+    );
+});
+
+test("Resolves contextual objectives intent", () => {
+    assert.equal(
+        resolveContextualIntent(
+            "What were the objectives?",
+            "unknown"
+        ),
+        "explanation"
+    );
+});
+
+test("Converts unknown contextual intent into follow-up", () => {
+    assert.equal(
+        resolveContextualIntent(
+            "Tell me more",
+            "unknown"
+        ),
+        "follow_up"
+    );
+});
+
+test("Preserves recognised contextual intent", () => {
+    assert.equal(
+        resolveContextualIntent(
+            "Tell me more",
+            "explanation"
+        ),
+        "explanation"
+    );
+});
+
+test("Retrieves historical knowledge using healthcare context", () => {
+    const result = retrieveKnowledge(
+        "Tell me more",
+        {
+            context: {
+                currentTopic: "healthcare",
+                lastRecordIds: ["K015"]
+            }
+        }
+    );
+
+    assert.equal(result.mode, "historical");
+    assert.equal(result.topic.topic, "healthcare");
+    assert.equal(result.topic.contextual, true);
+    assert.ok(result.records.length > 0);
+});
+
+test("Retrieves historical knowledge using economy context", () => {
+    const result = retrieveKnowledge(
+        "Tell me more",
+        {
+            context: {
+                currentTopic: "economy",
+                lastRecordIds: []
+            }
+        }
+    );
+
+    assert.equal(result.mode, "historical");
+    assert.equal(result.topic.topic, "economy");
+    assert.ok(result.records.length > 0);
+});
+
+test("Retrieves healthcare challenges from contextual questions", () => {
+    const result = retrieveKnowledge(
+        "What were the challenges?",
+        {
+            context: {
+                currentTopic: "healthcare",
+                lastRecordIds: ["K015"]
+            }
+        }
+    );
+
+    assert.equal(result.mode, "historical");
+    assert.equal(result.intent.intent, "challenges");
+    assert.equal(result.records[0].record.id, "K017");
+});
+
+test("Retrieves healthcare outcomes from contextual questions", () => {
+    const result = retrieveKnowledge(
+        "What were the outcomes?",
+        {
+            context: {
+                currentTopic: "healthcare",
+                lastRecordIds: ["K015"]
+            }
+        }
+    );
+
+    assert.equal(result.mode, "historical");
+    assert.equal(result.intent.intent, "achievements");
+    assert.equal(result.records[0].record.id, "K016");
+});
+
+test("Retrieves healthcare objectives from contextual questions", () => {
+    const result = retrieveKnowledge(
+        "What were the objectives?",
+        {
+            context: {
+                currentTopic: "healthcare",
+                lastRecordIds: ["K016"]
+            }
+        }
+    );
+
+    assert.equal(result.mode, "historical");
+    assert.equal(result.records[0].record.id, "K015");
+});
+
+test("Contextual retrieval includes historical sources", () => {
+    const result = retrieveKnowledge(
+        "Tell me more",
+        {
+            context: {
+                currentTopic: "healthcare",
+                lastRecordIds: ["K015"]
+            }
+        }
+    );
+
+    assert.ok(result.sources.length > 0);
+});
+
+test("Contextual retrieval respects the requested record limit", () => {
+    const result = retrieveKnowledge(
+        "Tell me more",
+        {
+            limit: 2,
+            context: {
+                currentTopic: "healthcare",
+                lastRecordIds: ["K015"]
+            }
+        }
+    );
+
+    assert.equal(result.records.length, 2);
+});
+
+test("Contextual retrieval remains within the remembered topic", () => {
+    const result = retrieveKnowledge(
+        "Tell me more",
+        {
+            limit: 5,
+            context: {
+                currentTopic: "healthcare",
+                lastRecordIds: ["K015"]
+            }
+        }
+    );
+
+    assert.ok(result.records.length > 0);
+
+    assert.ok(
+        result.records.every(
+            item => item.record.topic === "healthcare"
+        )
+    );
+});
+
+test("Explicit new topics override historical context", () => {
+    const result = retrieveKnowledge(
+        "Tell me about education",
+        {
+            context: {
+                currentTopic: "healthcare",
+                lastRecordIds: ["K015"]
+            }
+        }
+    );
+
+    assert.equal(result.topic.topic, "education");
+    assert.notEqual(result.topic.contextual, true);
+});
+
+test("Greetings remain general despite historical context", () => {
+    const result = retrieveKnowledge(
+        "Hello",
+        {
+            context: {
+                currentTopic: "healthcare",
+                lastRecordIds: ["K015"]
+            }
+        }
+    );
+
+    assert.equal(result.mode, "general");
+    assert.deepEqual(result.records, []);
+});
+
+test("Gratitude remains general despite historical context", () => {
+    const result = retrieveKnowledge(
+        "Thank you",
+        {
+            context: {
+                currentTopic: "healthcare",
+                lastRecordIds: ["K015"]
+            }
+        }
+    );
+
+    assert.equal(result.mode, "general");
+    assert.deepEqual(result.records, []);
+});
+
+test("Unrelated messages do not inherit historical knowledge", () => {
+    const result = retrieveKnowledge(
+        "Purple elephants",
+        {
+            context: {
+                currentTopic: "healthcare",
+                lastRecordIds: ["K015"]
+            }
+        }
+    );
+
+    assert.deepEqual(result.records, []);
+});
+
+test("Missing context preserves existing retrieval behaviour", () => {
+    const original = retrieveKnowledge(
+        "What is Obamacare?"
+    );
+
+    const contextual = retrieveKnowledge(
+        "What is Obamacare?",
+        { context: null }
+    );
+
+    assert.deepEqual(contextual, original);
+});
+
+test("Contextual retrieval ignores invalid historical record IDs", () => {
+    const result = retrieveKnowledge(
+        "Tell me more",
+        {
+            context: {
+                currentTopic: "healthcare",
+                lastRecordIds: ["invalid-record"]
+            }
+        }
+    );
+
+    assert.equal(result.mode, "historical");
+    assert.ok(result.records.length > 0);
+});
+
+test("Contextual scoring recognises previously discussed records", () => {
+    const record = getRecordById("K015");
+
+    const result = scoreContextualRecord(
+        "Tell me more",
+        "follow_up",
+        record,
+        {
+            lastRecordIds: ["K015"]
+        }
+    );
+
+    assert.equal(result.previouslyDiscussed, true);
+});
+
+test("Contextual expansion discourages unnecessary repetition", () => {
+    const record = getRecordById("K015");
+
+    const result = scoreContextualRecord(
+        "Tell me more",
+        "follow_up",
+        record,
+        {
+            lastRecordIds: ["K015"]
+        }
+    );
+
+    assert.equal(result.contextScore, -2);
+});
+
+test("Contextual scoring prioritises healthcare challenges", () => {
+    const objectives = scoreContextualRecord(
+        "What were the challenges?",
+        "challenges",
+        getRecordById("K015")
+    );
+
+    const challenges = scoreContextualRecord(
+        "What were the challenges?",
+        "challenges",
+        getRecordById("K017")
+    );
+
+    assert.ok(challenges.score > objectives.score);
+});
+
+test("Contextual scoring prioritises healthcare outcomes", () => {
+    const objectives = scoreContextualRecord(
+        "What were the outcomes?",
+        "achievements",
+        getRecordById("K015")
+    );
+
+    const outcomes = scoreContextualRecord(
+        "What were the outcomes?",
+        "achievements",
+        getRecordById("K016")
+    );
+
+    assert.ok(outcomes.score > objectives.score);
+});
+
+test("Contextual retrieval does not modify supplied context", () => {
+    const context = {
+        currentTopic: "healthcare",
+        previousTopic: "economy",
+        lastRecordIds: ["K015"]
+    };
+
+    const original = structuredClone(context);
+
+    retrieveKnowledge(
+        "Tell me more",
+        { context }
+    );
+
+    assert.deepEqual(context, original);
+});
+

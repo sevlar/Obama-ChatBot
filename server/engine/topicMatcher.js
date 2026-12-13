@@ -195,7 +195,7 @@ export function getResponseStrategy(score) {
  * @param {string} message - Original user message.
  * @returns {object} Topic matching result.
  */
-export function matchTopics(message) {
+function matchExplicitTopics(message) {
     const rankedTopics = topics
         .map(topic => scoreTopic(message, topic))
         .filter(result => result.score > 0)
@@ -223,5 +223,145 @@ export function matchTopics(message) {
         strategy: getResponseStrategy(best.score),
         ambiguous,
         alternatives: rankedTopics.slice(1)
+    };
+}
+    
+const CONTEXTUAL_FOLLOW_UPS = [
+    "tell me more",
+    "explain further",
+    "explain more",
+    "more detail",
+    "more about it",
+    "more about that",
+    "elaborate",
+    "what happened next",
+    "what happened afterwards",
+    "what happened after that",
+    "what were the challenges",
+    "what were the outcomes",
+    "what were the objectives",
+    "what were the results",
+    "what was the impact",
+    "what were the benefits",
+    "why was it important",
+    "why did it happen",
+    "how did it work",
+    "how did that work",
+    "how did you achieve that",
+    "what did you do about it"
+];
+
+const CONTEXTUAL_REFERENCES = [
+    "it",
+    "that",
+    "this",
+    "those",
+    "them"
+];
+
+/**
+ * Determines whether a message refers to an
+ * earlier conversational subject.
+ */
+export function isContextualFollowUp(message) {
+    const normalised = normaliseText(message);
+
+    if (!normalised) {
+        return false;
+    }
+
+    const paddedMessage = ` ${normalised} `;
+
+    const containsFollowUp = CONTEXTUAL_FOLLOW_UPS.some(
+        phrase => paddedMessage.includes(` ${phrase} `)
+    );
+
+    if (containsFollowUp) {
+        return true;
+    }
+
+    const tokens = tokenise(normalised);
+
+    const hasReference = tokens.some(
+        token => CONTEXTUAL_REFERENCES.includes(token)
+    );
+
+    const questionWords = [
+        "what",
+        "why",
+        "how",
+        "when",
+        "where",
+        "did",
+        "was",
+        "were",
+        "can",
+        "could"
+    ];
+
+    const isQuestion = questionWords.includes(tokens[0]);
+
+    return hasReference && isQuestion;
+    }
+
+
+/**
+ * Matches explicit topics and applies previous
+ * conversational context when appropriate.
+ */
+export function matchTopics(message, context = null) {
+    const explicitResult = matchExplicitTopics(message);
+
+    // Explicit topics always take priority.
+    if (explicitResult.topic && explicitResult.score >= 3) {
+        return explicitResult;
+    }
+
+    // Stateless conversations retain existing behaviour.
+    if (!context?.currentTopic) {
+        return explicitResult;
+    }
+
+    // Unrelated conversation must not inherit a topic.
+    if (!isContextualFollowUp(message)) {
+        return explicitResult;
+    }
+
+    // Validate that the remembered topic still exists.
+    const previousTopic = topics.find(
+        topic => topic.id === context.currentTopic
+    );
+
+    if (!previousTopic) {
+        return explicitResult;
+    }
+
+    const previousTopicResult = scoreTopic(
+        message,
+        previousTopic
+    );
+
+    const score =
+        previousTopicResult.score +
+        TOPIC_WEIGHTS.context;
+
+    return {
+        topic: previousTopic.id,
+        label: previousTopic.label,
+        score,
+        strategy: getResponseStrategy(score),
+        ambiguous: false,
+        matches: [
+            ...previousTopicResult.matches,
+            {
+                phrase: previousTopic.id,
+                type: "context",
+                weight: TOPIC_WEIGHTS.context
+            }
+        ],
+        alternatives: explicitResult.alternatives.filter(
+            item => item.topic !== previousTopic.id
+        ),
+        contextual: true
     };
 }

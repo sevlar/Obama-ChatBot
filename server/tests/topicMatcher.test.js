@@ -1,6 +1,10 @@
 
 import test from "node:test";
 import assert from "node:assert/strict";
+import {
+    TOPIC_WEIGHTS,
+    isContextualFollowUp
+} from "../engine/topicMatcher.js";
 import { readFileSync } from "node:fs";
 
 import {
@@ -204,4 +208,186 @@ test("Topic definitions contain unique IDs", () => {
         new Set(topics.map(topic => topic.id)).size,
         topics.length
     );
+});
+
+
+test("Recognises requests for more information", () => {
+    assert.equal(
+        isContextualFollowUp("Tell me more"),
+        true
+    );
+});
+
+test("Recognises contextual challenge questions", () => {
+    assert.equal(
+        isContextualFollowUp("What were the challenges?"),
+        true
+    );
+});
+
+test("Recognises contextual outcome questions", () => {
+    assert.equal(
+        isContextualFollowUp("What were the outcomes?"),
+        true
+    );
+});
+
+test("Recognises questions containing contextual references", () => {
+    assert.equal(
+        isContextualFollowUp("How did it work?"),
+        true
+    );
+});
+
+test("Recognises contextual importance questions", () => {
+    assert.equal(
+        isContextualFollowUp("Why was that important?"),
+        true
+    );
+});
+
+test("Does not treat greetings as contextual follow-ups", () => {
+    assert.equal(
+        isContextualFollowUp("Hello, how are you?"),
+        false
+    );
+});
+
+test("Does not treat gratitude as a contextual follow-up", () => {
+    assert.equal(
+        isContextualFollowUp("Thank you"),
+        false
+    );
+});
+
+test("Does not treat empty messages as contextual follow-ups", () => {
+    assert.equal(
+        isContextualFollowUp(""),
+        false
+    );
+});
+
+test("Inherits healthcare context for a follow-up", () => {
+    const result = matchTopics(
+        "Tell me more",
+        { currentTopic: "healthcare" }
+    );
+
+    assert.equal(result.topic, "healthcare");
+    assert.equal(result.contextual, true);
+});
+
+test("Inherits economy context for a follow-up", () => {
+    const result = matchTopics(
+        "Tell me more",
+        { currentTopic: "economy" }
+    );
+
+    assert.equal(result.topic, "economy");
+    assert.equal(result.contextual, true);
+});
+
+test("Applies the configured contextual relevance weight", () => {
+    const result = matchTopics(
+        "Tell me more",
+        { currentTopic: "healthcare" }
+    );
+
+    const contextMatch = result.matches.find(
+        match => match.type === "context"
+    );
+
+    assert.ok(contextMatch);
+    assert.equal(
+        contextMatch.weight,
+        TOPIC_WEIGHTS.context
+    );
+});
+
+test("Explicit new topics override previous context", () => {
+    const result = matchTopics(
+        "Tell me about education",
+        { currentTopic: "healthcare" }
+    );
+
+    assert.equal(result.topic, "education");
+    assert.notEqual(result.contextual, true);
+});
+
+test("Explicit topics override contextual references", () => {
+    const result = matchTopics(
+        "Tell me more about Obamacare",
+        { currentTopic: "economy" }
+    );
+
+    assert.equal(result.topic, "healthcare");
+    assert.notEqual(result.contextual, true);
+});
+
+test("Greetings do not inherit historical context", () => {
+    const result = matchTopics(
+        "Hello",
+        { currentTopic: "healthcare" }
+    );
+
+    assert.equal(result.topic, null);
+});
+
+test("Gratitude does not inherit historical context", () => {
+    const result = matchTopics(
+        "Thank you",
+        { currentTopic: "healthcare" }
+    );
+
+    assert.equal(result.topic, null);
+});
+
+test("Follow-ups without context remain stateless", () => {
+    const result = matchTopics("Tell me more");
+
+    assert.equal(result.topic, null);
+});
+
+test("Invalid remembered topics are ignored", () => {
+    const result = matchTopics(
+        "Tell me more",
+        { currentTopic: "invalid_topic" }
+    );
+
+    assert.equal(result.topic, null);
+});
+
+test("Empty context preserves existing matching behaviour", () => {
+    const original = matchTopics("What is Obamacare?");
+
+    const contextual = matchTopics(
+        "What is Obamacare?",
+        {}
+    );
+
+    assert.deepEqual(contextual, original);
+});
+
+test("Unrelated messages preserve stateless matching", () => {
+    const original = matchTopics("Purple elephants");
+
+    const contextual = matchTopics(
+        "Purple elephants",
+        { currentTopic: "healthcare" }
+    );
+
+    assert.deepEqual(contextual, original);
+});
+
+test("Contextual matching does not modify supplied context", () => {
+    const context = {
+        currentTopic: "healthcare",
+        previousTopic: "economy"
+    };
+
+    const original = structuredClone(context);
+
+    matchTopics("Tell me more", context);
+
+    assert.deepEqual(context, original);
 });

@@ -1,0 +1,333 @@
+
+{
+    "flows": [
+        {
+            "topic": "biography",
+            "branches": [
+                {
+                    "id": "biography_early_life",
+                    "label": "Explore early life",
+                    "message": "Tell me about your early life.",
+                    "intent": "biography"
+                },
+                {
+                    "id": "biography_education",
+                    "label": "Explore education",
+                    "message": "Tell me about your education.",
+                    "intent": "biography"
+                },
+                {
+                    "id": "biography_career",
+                    "label": "Explore your career",
+                    "message": "Tell me about your political career.",
+                    "intent": "biography"
+                }
+            ]
+        },
+        {
+            "topic": "family",
+            "branches": [
+                {
+                    "id": "family_background",
+                    "label": "Family background",
+                    "message": "Tell me about your family background.",
+                    "intent": "biography"
+                },
+                {
+                    "id": "family_michelle",
+                    "label": "Discuss Michelle Obama",
+                    "message": "Tell me about Michelle Obama.",
+                    "intent": "biography"
+                }
+            ]
+        },
+        {
+            "topic": "education",
+            "branches": [
+                {
+                    "id": "education_university",
+                    "label": "University education",
+                    "message": "Where did you go to university?",
+                    "intent": "biography"
+                },
+                {
+                    "id": "education_harvard",
+                    "label": "Harvard Law School",
+                    "message": "Tell me about your time at Harvard Law School.",
+                    "intent": "biography"
+                }
+            ]
+        },
+        {
+            "topic": "career",
+            "branches": [
+                {
+                    "id": "career_community",
+                    "label": "Community organising",
+                    "message": "Tell me about your work as a community organiser.",
+                    "intent": "biography"
+                },
+                {
+                    "id": "career_senate",
+                    "label": "Senate career",
+                    "message": "Tell me about your career in the Senate.",
+                    "intent": "biography"
+                }
+            ]
+        },
+        {
+            "topic": "elections",
+            "branches": [
+                {
+                    "id": "elections_2008",
+                    "label": "2008 election",
+                    "message": "Tell me about the 2008 election.",
+                    "intent": "historical_question"
+                },
+                {
+                    "id": "elections_2012",
+                    "label": "2012 election",
+                    "message": "Tell me about the 2012 election.",
+                    "intent": "historical_question"
+                }
+            ]
+        },
+        {
+            "topic": "presidency",
+            "branches": [
+                {
+                    "id": "presidency_achievements",
+                    "label": "Presidential achievements",
+                    "message": "What were your achievements as president?",
+                    "intent": "achievements"
+                },
+                {
+                    "id": "presidency_healthcare",
+                    "label": "Healthcare reform",
+                    "message": "What is Obamacare?",
+                    "intent": "explanation"
+                },
+                {
+                    "id": "presidency_economy",
+                    "label": "Economic recovery",
+                    "message": "Tell me about the economic recovery.",
+                    "intent": "historical_question"
+                }
+            ]
+        },
+        {
+            "topic": "economy",
+            "branches": [
+                {
+                    "id": "economy_crisis",
+                    "label": "Financial crisis",
+                    "message": "Tell me about the financial crisis.",
+                    "intent": "historical_question"
+                },
+                {
+                    "id": "economy_recovery",
+                    "label": "Economic recovery",
+                    "message": "Explain the economic recovery.",
+                    "intent": "explanation"
+                },
+                {
+                    "id": "economy_challenges",
+                    "label": "Economic challenges",
+                    "message": "What economic challenges did you face?",
+                    "intent": "challenges"
+                }
+            ]
+        },
+        {
+            "topic": "healthcare",
+            "branches": [
+                {
+                    "id": "healthcare_objectives",
+                    "label": "Explore the objectives",
+                    "message": "What were the objectives of Obamacare?",
+                    "intent": "explanation"
+                },
+                {
+                    "id": "healthcare_outcomes",
+                    "label": "Explore the outcomes",
+                    "message": "What were the outcomes of Obamacare?",
+                    "intent": "achievements"
+                },
+                {
+                    "id": "healthcare_challenges",
+                    "label": "Discuss the challenges",
+                    "message": "What challenges did you face with Obamacare?",
+                    "intent": "challenges"
+                }
+            ]
+        },
+        {
+            "topic": "equality",
+            "branches": [
+                {
+                    "id": "equality_civil_rights",
+                    "label": "Civil rights",
+                    "message": "Tell me about civil rights during your presidency.",
+                    "intent": "historical_question"
+                },
+                {
+                    "id": "equality_marriage",
+                    "label": "Marriage equality",
+                    "message": "Tell me about marriage equality.",
+                    "intent": "historical_question"
+                }
+            ]
+        },
+        {
+            "topic": "immigration",
+            "branches": [
+                {
+                    "id": "immigration_daca",
+                    "label": "Explore DACA",
+                    "message": "What is DACA?",
+                    "intent": "explanation"
+                },
+                {
+                    "id": "immigration_challenges",
+                    "label": "Immigration challenges",
+                    "message": "What challenges did you face with immigration reform?",
+                    "intent": "challenges"
+                }
+            ]
+        },
+        {
+            "topic": "climate",
+            "branches": [
+                {
+                    "id": "climate_paris",
+                    "label": "Paris Agreement",
+                    "message": "Tell me about the Paris Agreement.",
+                    "intent": "historical_question"
+                },
+                {
+                    "id": "climate_policy",
+                    "label": "Climate policy",
+                    "message": "Explain your climate change policies.",
+                    "intent": "explanation"
+                }
+            ]
+        },
+        {
+            "topic": "foreign_policy",
+            "branches": [
+                {
+                    "id": "foreign_policy_iran",
+                    "label": "Iran nuclear agreement",
+                    "message": "Tell me about the Iran nuclear agreement.",
+                    "intent": "historical_question"
+                },
+                {
+                    "id": "foreign_policy_cuba",
+                    "label": "Relations with Cuba",
+                    "message": "Tell me about relations with Cuba.",
+                    "intent": "historical_question"
+                }
+            ]
+        },
+        {
+            "topic": "achievements",
+            "branches": [
+                {
+                    "id": "achievements_healthcare",
+                    "label": "Healthcare outcomes",
+                    "message": "What were the outcomes of Obamacare?",
+                    "intent": "achievements"
+                },
+                {
+                    "id": "achievements_economy",
+                    "label": "Economic recovery",
+                    "message": "Tell me about the economic recovery.",
+                    "intent": "historical_question"
+                },
+                {
+                    "id": "achievements_climate",
+                    "label": "Climate agreements",
+                    "message": "Tell me about the Paris Agreement.",
+                    "intent": "historical_question"
+                }
+            ]
+        },
+        {
+            "topic": "leadership",
+            "branches": [
+                {
+                    "id": "leadership_style",
+                    "label": "Leadership style",
+                    "message": "Tell me about your leadership style.",
+                    "intent": "explanation"
+                },
+                {
+                    "id": "leadership_advice",
+                    "label": "Leadership advice",
+                    "message": "What advice would you give to a young leader?",
+                    "intent": "advice"
+                }
+            ]
+        },
+        {
+            "topic": "speeches",
+            "branches": [
+                {
+                    "id": "speeches_2009",
+                    "label": "2009 inaugural address",
+                    "message": "Tell me about your 2009 inaugural address.",
+                    "intent": "historical_question"
+                },
+                {
+                    "id": "speeches_2013",
+                    "label": "2013 inaugural address",
+                    "message": "Tell me about your 2013 inaugural address.",
+                    "intent": "historical_question"
+                },
+                {
+                    "id": "speeches_farewell",
+                    "label": "Farewell address",
+                    "message": "Tell me about your farewell address.",
+                    "intent": "historical_question"
+                }
+            ]
+        },
+        {
+            "topic": "legacy",
+            "branches": [
+                {
+                    "id": "legacy_presidency",
+                    "label": "Presidential legacy",
+                    "message": "Tell me about your presidential legacy.",
+                    "intent": "explanation"
+                },
+                {
+                    "id": "legacy_achievements",
+                    "label": "Major achievements",
+                    "message": "What were your achievements as president?",
+                    "intent": "achievements"
+                }
+            ]
+        }
+    ],
+    "defaultSuggestions": [
+        {
+            "id": "default_biography",
+            "label": "Explore early life",
+            "message": "Tell me about your early life.",
+            "intent": "biography"
+        },
+        {
+            "id": "default_presidency",
+            "label": "Discuss the presidency",
+            "message": "Tell me about your presidency.",
+            "intent": "historical_question"
+        },
+        {
+            "id": "default_advice",
+            "label": "Ask for advice",
+            "message": "What advice would you give to a university student?",
+            "intent": "advice"
+        }
+    ]
+}

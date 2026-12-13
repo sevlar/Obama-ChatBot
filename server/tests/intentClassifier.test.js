@@ -120,3 +120,36 @@ test("Returns alternative matching intents", () => {
         )
     );
 });
+
+test("Recognises identity questions using Obama's full name", () => {
+    const result = classifyIntent(
+        "Are you Barack Obama?"
+    );
+
+    assert.equal(result.intent, "identity");
+});
+
+test("Recognises questions about being the real Barack Obama", () => {
+    const result = classifyIntent(
+        "Are you the real Barack Obama?"
+    );
+
+    assert.equal(result.intent, "identity");
+});
+
+test("Recognises alternative identity question phrasing", () => {
+    const questions = [
+        "Are you the real Obama?",
+        "Are you really Obama?",
+        "Are you really Barack Obama?",
+        "Are you actually Obama?",
+        "Are you actually Barack Obama?"
+    ];
+
+    for (const question of questions) {
+        assert.equal(
+            classifyIntent(question).intent,
+            "identity"
+        );
+    }
+});
