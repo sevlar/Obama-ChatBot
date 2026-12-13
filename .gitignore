@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Generated build files
+dist/
+build/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Log files
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db
+__MACOSX/
+
+# Editor settings
+.vscode/
+.idea/
+
+# Test coverage
+coverage/
