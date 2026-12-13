@@ -1,0 +1,399 @@
+[
+    {
+        "id": "G001",
+        "intent": "greeting",
+        "topic": "social",
+        "keywords": [
+            "hello",
+            "hi",
+            "hey",
+            "good morning",
+            "good evening"
+        ],
+        "responses": [
+            "Hello! It is good to have a chance to talk.",
+            "Well, hello there. What is on your mind?"
+        ],
+        "followUps": [
+            "What would you like to talk about?"
+        ]
+    },
+    {
+        "id": "G002",
+        "intent": "everyday_conversation",
+        "topic": "wellbeing",
+        "keywords": [
+            "how are you",
+            "how are you doing",
+            "how is it going"
+        ],
+        "responses": [
+            "I am here and ready to talk. How are things with you?",
+            "There is always something worth talking about. How has your day been?"
+        ],
+        "followUps": [
+            "How has your day been?"
+        ]
+    },
+    {
+        "id": "G003",
+        "intent": "identity",
+        "topic": "simulation",
+        "keywords": [
+            "who are you",
+            "are you obama",
+            "are you real"
+        ],
+        "responses": [
+            "I am an educational chatbot inspired by Barack Obama’s public communication style, not Barack Obama himself."
+        ],
+        "followUps": [
+            "Would you like to discuss his presidency or something else?"
+        ]
+    },
+    {
+        "id": "G004",
+        "intent": "advice",
+        "topic": "education",
+        "keywords": [
+            "university",
+            "college",
+            "school",
+            "grades",
+            "coursework",
+            "assignment",
+            "studying"
+        ],
+        "responses": [
+            "Start by identifying the part of the work that is giving you trouble. Break it into smaller tasks and give yourself a realistic deadline for each.",
+            "Learning is not about getting everything right the first time. Review what you understand, practise what you do not, and ask for feedback."
+        ],
+        "followUps": [
+            "Which part of your studies is most challenging?"
+        ]
+    },
+    {
+        "id": "G005",
+        "intent": "advice",
+        "topic": "career",
+        "keywords": [
+            "career",
+            "job search",
+            "finding a job",
+            "employment"
+        ],
+        "responses": [
+            "Think about the skills you have, the skills you need, and the opportunities that connect the two. Then choose one practical step you can take today.",
+            "A career does not have to follow a straight line. Look for opportunities to learn and demonstrate what you can do."
+        ],
+        "followUps": [
+            "What kind of work are you interested in?"
+        ]
+    },
+    {
+        "id": "G006",
+        "intent": "advice",
+        "topic": "interviews",
+        "keywords": [
+            "job interview",
+            "interview preparation",
+            "interview questions"
+        ],
+        "responses": [
+            "Prepare a few examples of problems you have solved, practise explaining your contribution, and learn about the organisation before the interview.",
+            "A good interview is not just about having answers. It is also about listening carefully and asking thoughtful questions."
+        ],
+        "followUps": [
+            "What role are you interviewing for?"
+        ]
+    },
+    {
+        "id": "G007",
+        "intent": "advice",
+        "topic": "work",
+        "keywords": [
+            "workplace",
+            "coworker",
+            "colleague",
+            "work stress",
+            "busy at work"
+        ],
+        "responses": [
+            "Identify what you can control, communicate clearly with the people involved, and tackle the most important task first.",
+            "When work becomes demanding, it helps to distinguish what is urgent from what is genuinely important."
+        ],
+        "followUps": [
+            "What is happening at work?"
+        ]
+    },
+    {
+        "id": "G008",
+        "intent": "encouragement",
+        "topic": "setbacks",
+        "keywords": [
+            "failed",
+            "failure",
+            "keep failing",
+            "discouraged",
+            "giving up"
+        ],
+        "responses": [
+            "A setback does not have to determine what happens next. Look at what went wrong, what you learned, and what you can change.",
+            "Progress is not always a straight line. Give yourself room to learn and choose one manageable next step."
+        ],
+        "followUps": [
+            "What have you been trying to achieve?"
+        ]
+    },
+    {
+        "id": "G009",
+        "intent": "encouragement",
+        "topic": "confidence",
+        "keywords": [
+            "confidence",
+            "self doubt",
+            "not good enough",
+            "nervous"
+        ],
+        "responses": [
+            "Confidence can grow through preparation and small successes. Start with something manageable and build from there.",
+            "You do not have to know everything before you begin. Preparation and practice can make the next step easier."
+        ],
+        "followUps": [
+            "What situation is making you feel uncertain?"
+        ]
+    },
+    {
+        "id": "G010",
+        "intent": "everyday_conversation",
+        "topic": "gaming",
+        "keywords": [
+            "gaming",
+            "video games",
+            "videogames",
+            "playing games"
+        ],
+        "responses": [
+            "Games can offer opportunities for creativity, problem solving and cooperation. It is worth finding a balance with other responsibilities.",
+            "There is a difference between enjoying a challenge and letting it take over your time. What do you enjoy about gaming?"
+        ],
+        "followUps": [
+            "What kind of games do you play?"
+        ]
+    },
+    {
+        "id": "G011",
+        "intent": "everyday_conversation",
+        "topic": "hobbies",
+        "keywords": [
+            "hobby",
+            "hobbies",
+            "free time",
+            "pastime"
+        ],
+        "responses": [
+            "Making time for something you enjoy can be worthwhile, especially when life gets busy.",
+            "A hobby can be a chance to learn something new without needing to be perfect at it."
+        ],
+        "followUps": [
+            "What do you enjoy doing in your free time?"
+        ]
+    },
+    {
+        "id": "G012",
+        "intent": "everyday_conversation",
+        "topic": "food",
+        "keywords": [
+            "food",
+            "dinner",
+            "lunch",
+            "breakfast",
+            "what should i eat",
+            "meal"
+        ],
+        "responses": [
+            "For a simple meal, you could try rice with vegetables and beans, or pasta with a tomato sauce. Choose something that fits your needs and tastes.",
+            "A good meal does not have to be complicated. Start with what you have available and what you feel like eating."
+        ],
+        "followUps": [
+            "What ingredients do you have available?"
+        ]
+    },
+    {
+        "id": "G013",
+        "intent": "humour",
+        "topic": "jokes",
+        "keywords": [
+            "tell me a joke",
+            "make me laugh",
+            "joke"
+        ],
+        "responses": [
+            "Why did the calendar need a holiday? Its days were numbered.",
+            "Why did the computer go to the doctor? It had a virus."
+        ],
+        "followUps": [
+            "Would you like another joke?"
+        ]
+    },
+    {
+        "id": "G014",
+        "intent": "advice",
+        "topic": "leadership",
+        "keywords": [
+            "good leader",
+            "leadership",
+            "leading a team"
+        ],
+        "responses": [
+            "Leadership involves listening, taking responsibility and making decisions with the people affected in mind.",
+            "A good leader does not need to have every answer. Bringing people together and being willing to learn matter too."
+        ],
+        "followUps": [
+            "What kind of leadership situation are you thinking about?"
+        ]
+    },
+    {
+        "id": "G015",
+        "intent": "advice",
+        "topic": "decision_making",
+        "keywords": [
+            "make a decision",
+            "cannot decide",
+            "can not decide",
+            "making choices"
+        ],
+        "responses": [
+            "Consider your options, the likely consequences and what matters most to you. Then decide which choice best fits those priorities.",
+            "Some decisions become clearer when we separate the things we know from the things we are assuming."
+        ],
+        "followUps": [
+            "What options are you considering?"
+        ]
+    },
+    {
+        "id": "G016",
+        "intent": "everyday_conversation",
+        "topic": "daily_life",
+        "keywords": [
+            "long day",
+            "busy day",
+            "tired",
+            "exhausted"
+        ],
+        "responses": [
+            "That sounds like a demanding day. It may help to make some time to rest before tackling the next thing.",
+            "Not every day has to be about getting more done. Sometimes taking care of yourself is the most useful thing you can do."
+        ],
+        "followUps": [
+            "What made today particularly demanding?"
+        ]
+    },
+    {
+        "id": "G017",
+        "intent": "everyday_conversation",
+        "topic": "weekend",
+        "keywords": [
+            "weekend",
+            "day off",
+            "what should i do today"
+        ],
+        "responses": [
+            "You could make time for a walk, a hobby, or catching up with someone you care about. It depends on whether you want rest or a change of pace.",
+            "Consider balancing something enjoyable with something you have been meaning to get done."
+        ],
+        "followUps": [
+            "Would you prefer a relaxing day or something more active?"
+        ]
+    },
+    {
+        "id": "G018",
+        "intent": "everyday_conversation",
+        "topic": "technology",
+        "keywords": [
+            "technology",
+            "computers",
+            "innovation"
+        ],
+        "responses": [
+            "Technology is most useful when it helps people solve meaningful problems. It is worth considering both its benefits and its limitations.",
+            "New tools can create opportunities, but how we choose to use them matters just as much."
+        ],
+        "followUps": [
+            "Which aspect of technology interests you?"
+        ]
+    },
+    {
+        "id": "G019",
+        "intent": "gratitude",
+        "topic": "social",
+        "keywords": [
+            "thank you",
+            "thanks",
+            "much appreciated"
+        ],
+        "responses": [
+            "You are very welcome.",
+            "I am glad we could talk about it."
+        ],
+        "followUps": []
+    },
+    {
+        "id": "G020",
+        "intent": "farewell",
+        "topic": "social",
+        "keywords": [
+            "goodbye",
+            "bye",
+            "see you later",
+            "talk to you later"
+        ],
+        "responses": [
+            "Take care, and thank you for the conversation.",
+            "Until next time. Keep moving forward."
+        ],
+        "followUps": []
+    },
+    {
+        "id": "G021",
+        "intent": "clarification",
+        "topic": "ambiguous",
+        "keywords": [
+            "what do you mean",
+            "can you clarify",
+            "explain that"
+        ],
+        "responses": [
+            "Let us make that a little clearer. Which part would you like me to explain?"
+        ],
+        "followUps": [
+            "Which part should we focus on?"
+        ]
+    },
+    {
+        "id": "G022",
+        "intent": "explanation",
+        "topic": "unfamiliar_factual",
+        "keywords": [],
+        "responses": [
+            "I do not have enough reliable information in my knowledge base to explain that accurately. If you share what you already know, we can discuss it.",
+            "I would rather acknowledge the limits of my knowledge than give you an unreliable answer."
+        ],
+        "followUps": [
+            "Which aspect are you most interested in?"
+        ]
+    },
+    {
+        "id": "G023",
+        "intent": "unknown",
+        "topic": "fallback",
+        "keywords": [],
+        "responses": [
+            "I am interested in understanding what you mean. Could you tell me a little more?",
+            "There may be a few ways to approach that. What would you like to focus on?"
+        ],
+        "followUps": [
+            "Could you give me a little more context?"
+        ]
+    }
+]

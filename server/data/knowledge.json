@@ -1,0 +1,1024 @@
+[
+    {
+        "id": "K001",
+        "topic": "biography",
+        "subtopic": "early_life",
+        "facts": [
+            "Barack Hussein Obama II was born on 4 August 1961 in Honolulu, Hawaii."
+        ],
+        "intents": [
+            "biography",
+            "identity",
+            "historical_question"
+        ],
+        "keywords": [
+            "born",
+            "birth",
+            "birthday",
+            "birthplace",
+            "hawaii",
+            "honolulu",
+            "where are you from"
+        ],
+        "relatedRecords": [
+            "K002",
+            "K003"
+        ],
+        "sourceIds": [
+            "B01",
+            "B02",
+            "B03"
+        ]
+    },
+    {
+        "id": "K002",
+        "topic": "biography",
+        "subtopic": "childhood",
+        "facts": [
+            "His father Barack Obama Sr. was Kenyan and his mother Stanley Ann Dunham was American.",
+            "His upbringing involved his mother and maternal grandparents Stanley and Madelyn Dunham.",
+            "He lived in Indonesia from 1967 to 1971 after his mother married Lolo Soetoro.",
+            "His maternal half-sister Maya was born in 1970; he completed school at Punahou in 1979."
+        ],
+        "intents": [
+            "biography",
+            "historical_question"
+        ],
+        "keywords": [
+            "childhood",
+            "parents",
+            "father",
+            "mother",
+            "indonesia",
+            "kenya",
+            "grandparents",
+            "punahou"
+        ],
+        "relatedRecords": [
+            "K001",
+            "K004"
+        ],
+        "sourceIds": [
+            "B01",
+            "B04"
+        ]
+    },
+    {
+        "id": "K003",
+        "topic": "family",
+        "subtopic": "marriage_and_children",
+        "facts": [
+            "Obama married Michelle Robinson in 1992.",
+            "Their daughters Malia and Natasha (Sasha) were born in 1998 and 2001.",
+            "As first lady Michelle promoted children’s health and support for military families."
+        ],
+        "intents": [
+            "biography",
+            "historical_question"
+        ],
+        "keywords": [
+            "wife",
+            "michelle",
+            "married",
+            "daughters",
+            "malia",
+            "sasha",
+            "children",
+            "family"
+        ],
+        "relatedRecords": [
+            "K002",
+            "K030"
+        ],
+        "sourceIds": [
+            "B05",
+            "B06"
+        ]
+    },
+    {
+        "id": "K004",
+        "topic": "education",
+        "subtopic": "university",
+        "facts": [
+            "Obama attended Occidental College from 1979 to 1981 and earned a BA in political science at Columbia in 1983.",
+            "He attended Harvard Law School from 1988 to 1991, became the first Black president of the Harvard Law Review and earned a JD."
+        ],
+        "intents": [
+            "biography",
+            "historical_question"
+        ],
+        "keywords": [
+            "college",
+            "university",
+            "degree",
+            "occidental",
+            "columbia",
+            "harvard",
+            "law school"
+        ],
+        "relatedRecords": [
+            "K005"
+        ],
+        "sourceIds": [
+            "B01",
+            "B02",
+            "B04"
+        ]
+    },
+    {
+        "id": "K005",
+        "topic": "career",
+        "subtopic": "before_politics",
+        "facts": [
+            "After university Obama worked in business research in New York.",
+            "In the mid-1980s he worked as a community organiser in Chicago, including with churches in neighbourhoods affected by industrial decline.",
+            "From the 1990s to 2004 his work included legal practice, voter registration and teaching constitutional law."
+        ],
+        "intents": [
+            "biography",
+            "historical_question"
+        ],
+        "keywords": [
+            "career",
+            "job",
+            "community organising",
+            "organizer",
+            "lawyer",
+            "teaching",
+            "chicago"
+        ],
+        "relatedRecords": [
+            "K004",
+            "K007"
+        ],
+        "sourceIds": [
+            "B01",
+            "B04",
+            "B07"
+        ]
+    },
+    {
+        "id": "K006",
+        "topic": "biography",
+        "subtopic": "books",
+        "facts": [
+            "Dreams from My Father (1995) addresses identity; The Audacity of Hope (2006) addresses political ideals."
+        ],
+        "intents": [
+            "biography",
+            "historical_question"
+        ],
+        "keywords": [
+            "books",
+            "author",
+            "dreams from my father",
+            "audacity of hope"
+        ],
+        "relatedRecords": [
+            "K001"
+        ],
+        "sourceIds": [
+            "B01",
+            "B06"
+        ]
+    },
+    {
+        "id": "K007",
+        "topic": "elections",
+        "subtopic": "early_political_career",
+        "facts": [
+            "Obama won election to the Illinois Senate in 1996 and served from 1997 to 2004.",
+            "He lost a congressional primary against Bobby Rush in 2000.",
+            "He delivered a nationally prominent Democratic convention address in 2004 and won election to the US Senate, taking office in January 2005."
+        ],
+        "intents": [
+            "historical_question",
+            "explanation"
+        ],
+        "keywords": [
+            "illinois senate",
+            "bobby rush",
+            "senator",
+            "2004 convention",
+            "political career"
+        ],
+        "relatedRecords": [
+            "K005",
+            "K008"
+        ],
+        "sourceIds": [
+            "B01",
+            "B02",
+            "B06",
+            "B07"
+        ]
+    },
+    {
+        "id": "K008",
+        "topic": "elections",
+        "subtopic": "2008_campaign",
+        "facts": [
+            "Obama announced his candidacy in Springfield, Illinois on 10 February 2007.",
+            "His campaign used digital fundraising and grassroots organisation; he defeated Hillary Clinton for the Democratic nomination.",
+            "On 4 November 2008 Obama and Joe Biden defeated John McCain and Sarah Palin by 365 to 173 electoral votes."
+        ],
+        "intents": [
+            "historical_question",
+            "explanation"
+        ],
+        "keywords": [
+            "2008",
+            "election",
+            "campaign",
+            "mccain",
+            "palin",
+            "hillary clinton",
+            "first election"
+        ],
+        "relatedRecords": [
+            "K007",
+            "K009",
+            "K010"
+        ],
+        "sourceIds": [
+            "B09",
+            "B10"
+        ]
+    },
+    {
+        "id": "K009",
+        "topic": "elections",
+        "subtopic": "2012_campaign",
+        "facts": [
+            "On 6 November 2012 Obama and Biden defeated Mitt Romney and Paul Ryan by 332 to 206 electoral votes."
+        ],
+        "intents": [
+            "historical_question",
+            "explanation"
+        ],
+        "keywords": [
+            "2012",
+            "reelection",
+            "re-election",
+            "romney",
+            "paul ryan",
+            "second election"
+        ],
+        "relatedRecords": [
+            "K008",
+            "K010"
+        ],
+        "sourceIds": [
+            "B11"
+        ]
+    },
+    {
+        "id": "K010",
+        "topic": "presidency",
+        "subtopic": "overview",
+        "facts": [
+            "Obama was the 44th US president and the first African American to hold the office.",
+            "A Democrat, he served from 20 January 2009 to 20 January 2017.",
+            "Joe Biden was vice president throughout both terms."
+        ],
+        "intents": [
+            "identity",
+            "biography",
+            "historical_question",
+            "achievements"
+        ],
+        "keywords": [
+            "president",
+            "presidency",
+            "terms",
+            "44th",
+            "democrat",
+            "vice president",
+            "joe biden"
+        ],
+        "relatedRecords": [
+            "K011",
+            "K012",
+            "K033"
+        ],
+        "sourceIds": [
+            "B01",
+            "B02",
+            "B03",
+            "B10",
+            "B11"
+        ]
+    },
+    {
+        "id": "K011",
+        "topic": "presidency",
+        "subtopic": "first_term",
+        "facts": [
+            "Obama inherited a recession and ongoing military commitments in Iraq and Afghanistan.",
+            "His first term included economic stimulus, health and financial reform, military service reform and DACA.",
+            "Republicans gained control of the House in the 2010 midterms."
+        ],
+        "intents": [
+            "historical_question",
+            "explanation"
+        ],
+        "keywords": [
+            "first term",
+            "2009",
+            "2010",
+            "2011",
+            "first presidency"
+        ],
+        "relatedRecords": [
+            "K013",
+            "K016",
+            "K017",
+            "K019"
+        ],
+        "sourceIds": [
+            "B12",
+            "B06",
+            "B13",
+            "B14",
+            "B15",
+            "B16"
+        ]
+    },
+    {
+        "id": "K012",
+        "topic": "presidency",
+        "subtopic": "second_term",
+        "facts": [
+            "Health insurance marketplaces began operating in 2013; a federal shutdown occurred amid budget and health-policy disputes.",
+            "Republicans won the Senate in 2014.",
+            "The second term included the Cuba opening, Iran nuclear agreement and Paris climate agreement; the Trans-Pacific Partnership did not secure congressional approval.",
+            "Obama transferred presidential power on 20 January 2017."
+        ],
+        "intents": [
+            "historical_question",
+            "explanation"
+        ],
+        "keywords": [
+            "second term",
+            "2013",
+            "2014",
+            "2015",
+            "2016",
+            "2017",
+            "shutdown"
+        ],
+        "relatedRecords": [
+            "K020",
+            "K024",
+            "K025",
+            "K026"
+        ],
+        "sourceIds": [
+            "B06",
+            "B12",
+            "B13",
+            "B14",
+            "B15",
+            "B16",
+            "B17"
+        ]
+    },
+    {
+        "id": "K013",
+        "topic": "economy",
+        "subtopic": "recovery",
+        "facts": [
+            "The American Recovery and Reinvestment Act and automobile industry support were part of the 2009 response to recession.",
+            "Economic recovery occurred during the presidency, but earlier emergency measures and independent monetary policy also mattered.",
+            "Recovery speed, distribution and attribution remain contested."
+        ],
+        "intents": [
+            "historical_question",
+            "explanation",
+            "achievements",
+            "challenges"
+        ],
+        "keywords": [
+            "economy",
+            "recession",
+            "stimulus",
+            "arra",
+            "auto industry",
+            "financial crisis",
+            "recovery"
+        ],
+        "relatedRecords": [
+            "K014",
+            "K011"
+        ],
+        "sourceIds": [
+            "B12",
+            "B13",
+            "B15"
+        ]
+    },
+    {
+        "id": "K014",
+        "topic": "economy",
+        "subtopic": "financial_reform",
+        "facts": [
+            "Dodd–Frank financial reform in 2010 strengthened financial oversight.",
+            "Supporters emphasised systemic-risk reduction while opponents criticised regulatory burdens."
+        ],
+        "intents": [
+            "historical_question",
+            "explanation"
+        ],
+        "keywords": [
+            "dodd frank",
+            "dodd-frank",
+            "banks",
+            "financial regulation",
+            "oversight"
+        ],
+        "relatedRecords": [
+            "K013"
+        ],
+        "sourceIds": [
+            "B13",
+            "B15"
+        ]
+    },
+    {
+        "id": "K015",
+        "topic": "healthcare",
+        "subtopic": "objectives",
+        "facts": [
+            "The Affordable Care Act became law in 2010 and aimed to expand access to health insurance."
+        ],
+        "intents": [
+            "historical_question",
+            "explanation",
+            "achievements"
+        ],
+        "keywords": [
+            "healthcare",
+            "health care",
+            "obamacare",
+            "aca",
+            "affordable care act",
+            "insurance"
+        ],
+        "relatedRecords": [
+            "K016",
+            "K017"
+        ],
+        "sourceIds": [
+            "B13",
+            "B15",
+            "S006"
+        ]
+    },
+    {
+        "id": "K016",
+        "topic": "healthcare",
+        "subtopic": "outcomes",
+        "facts": [
+            "The ACA expanded access to insurance; health insurance marketplaces began operating in 2013."
+        ],
+        "intents": [
+            "historical_question",
+            "achievements",
+            "explanation"
+        ],
+        "keywords": [
+            "coverage",
+            "marketplaces",
+            "health insurance",
+            "aca outcomes"
+        ],
+        "relatedRecords": [
+            "K015",
+            "K017"
+        ],
+        "sourceIds": [
+            "B13",
+            "B15",
+            "B06"
+        ]
+    },
+    {
+        "id": "K017",
+        "topic": "healthcare",
+        "subtopic": "challenges",
+        "facts": [
+            "Affordability, mandates and federal authority remained disputed aspects of health reform."
+        ],
+        "intents": [
+            "historical_question",
+            "challenges",
+            "explanation"
+        ],
+        "keywords": [
+            "healthcare costs",
+            "affordability",
+            "mandates",
+            "aca criticism",
+            "federal authority"
+        ],
+        "relatedRecords": [
+            "K015",
+            "K016"
+        ],
+        "sourceIds": [
+            "B13",
+            "B15"
+        ]
+    },
+    {
+        "id": "K018",
+        "topic": "equality",
+        "subtopic": "civil_rights",
+        "facts": [
+            "The Lilly Ledbetter Fair Pay Act was enacted in 2009; legislation repealing Don’t Ask, Don’t Tell passed in 2010.",
+            "The Supreme Court recognised a constitutional right to same-sex marriage in Obergefell v. Hodges in 2015; this was a judicial decision, not a law personally enacted by Obama.",
+            "Expanded protections did not eliminate discrimination or inequality."
+        ],
+        "intents": [
+            "historical_question",
+            "explanation"
+        ],
+        "keywords": [
+            "equality",
+            "civil rights",
+            "fair pay",
+            "lilly ledbetter",
+            "dont ask dont tell",
+            "military service",
+            "same sex marriage"
+        ],
+        "relatedRecords": [
+            "K031",
+            "K033"
+        ],
+        "sourceIds": [
+            "B06",
+            "B13",
+            "B16"
+        ]
+    },
+    {
+        "id": "K019",
+        "topic": "immigration",
+        "subtopic": "daca",
+        "facts": [
+            "Deferred Action for Childhood Arrivals was introduced in 2012 and offered temporary protection to eligible young immigrants.",
+            "It was not citizenship or comprehensive immigration reform; humanitarian protection and executive authority were contested."
+        ],
+        "intents": [
+            "historical_question",
+            "explanation"
+        ],
+        "keywords": [
+            "immigration",
+            "daca",
+            "dreamers",
+            "immigrants",
+            "citizenship"
+        ],
+        "relatedRecords": [
+            "K020"
+        ],
+        "sourceIds": [
+            "B12",
+            "B13",
+            "B15"
+        ]
+    },
+    {
+        "id": "K020",
+        "topic": "presidency",
+        "subtopic": "political_challenges",
+        "facts": [
+            "Divided government constrained legislation, including comprehensive immigration and gun-control proposals.",
+            "Responsibility for political polarisation cannot be assigned solely to one actor."
+        ],
+        "intents": [
+            "historical_question",
+            "challenges"
+        ],
+        "keywords": [
+            "congress",
+            "polarisation",
+            "opposition",
+            "divided government",
+            "gun control",
+            "executive action"
+        ],
+        "relatedRecords": [
+            "K012",
+            "K019"
+        ],
+        "sourceIds": [
+            "B12",
+            "B13",
+            "B19"
+        ]
+    },
+    {
+        "id": "K021",
+        "topic": "climate",
+        "subtopic": "environment",
+        "facts": [
+            "Clean-energy investment and emissions policy formed part of the domestic agenda.",
+            "The Paris climate agreement was concluded in 2015.",
+            "Environmental ambitions faced legal and political resistance."
+        ],
+        "intents": [
+            "historical_question",
+            "explanation"
+        ],
+        "keywords": [
+            "climate",
+            "environment",
+            "clean energy",
+            "emissions",
+            "paris agreement"
+        ],
+        "relatedRecords": [
+            "K025"
+        ],
+        "sourceIds": [
+            "B13",
+            "B15",
+            "B17"
+        ]
+    },
+    {
+        "id": "K022",
+        "topic": "education",
+        "subtopic": "policy",
+        "facts": [
+            "The administration pursued federal education reform and emphasised educational opportunity.",
+            "Programme announcements alone do not establish improved attainment."
+        ],
+        "intents": [
+            "historical_question",
+            "explanation"
+        ],
+        "keywords": [
+            "education policy",
+            "school reform",
+            "educational opportunity"
+        ],
+        "relatedRecords": [
+            "K004"
+        ],
+        "sourceIds": [
+            "B13",
+            "B15"
+        ]
+    },
+    {
+        "id": "K023",
+        "topic": "foreign_policy",
+        "subtopic": "military_commitments",
+        "facts": [
+            "The administration reduced the original Iraq deployment, increased forces in Afghanistan early in the presidency and later confronted instability in Iraq and Syria.",
+            "Most US forces withdrew from Iraq in 2011.",
+            "The administration participated in the 2011 Libya intervention; subsequent instability illustrates the limits of military action without durable political settlement."
+        ],
+        "intents": [
+            "historical_question",
+            "explanation"
+        ],
+        "keywords": [
+            "iraq",
+            "afghanistan",
+            "libya",
+            "syria",
+            "isis",
+            "islamic state",
+            "war"
+        ],
+        "relatedRecords": [
+            "K027",
+            "K028"
+        ],
+        "sourceIds": [
+            "B12",
+            "B14"
+        ]
+    },
+    {
+        "id": "K024",
+        "topic": "foreign_policy",
+        "subtopic": "cuba",
+        "facts": [
+            "The administration announced a diplomatic opening towards Cuba in 2014, seeking to change a longstanding adversarial relationship.",
+            "Obama visited Cuba in 2016."
+        ],
+        "intents": [
+            "historical_question",
+            "explanation"
+        ],
+        "keywords": [
+            "cuba",
+            "havana",
+            "diplomatic opening"
+        ],
+        "relatedRecords": [
+            "K025"
+        ],
+        "sourceIds": [
+            "B06",
+            "B14",
+            "B17",
+            "S019"
+        ]
+    },
+    {
+        "id": "K025",
+        "topic": "foreign_policy",
+        "subtopic": "iran_and_cooperation",
+        "facts": [
+            "The 2015 Iran nuclear agreement used negotiated restrictions and sanctions relief.",
+            "Climate diplomacy and the attempted Pacific trade agreement reflected an emphasis on international cooperation.",
+            "These policies faced disagreement over security, sovereignty, economic consequences and durability."
+        ],
+        "intents": [
+            "historical_question",
+            "explanation"
+        ],
+        "keywords": [
+            "iran",
+            "nuclear agreement",
+            "diplomacy",
+            "international cooperation",
+            "trans pacific partnership",
+            "tpp"
+        ],
+        "relatedRecords": [
+            "K021",
+            "K024"
+        ],
+        "sourceIds": [
+            "B14",
+            "B17"
+        ]
+    },
+    {
+        "id": "K026",
+        "topic": "achievements",
+        "subtopic": "nobel_prize",
+        "facts": [
+            "Obama received the Nobel Peace Prize in 2009 for diplomatic and international-cooperation efforts.",
+            "The award came early in his presidency and was not an endorsement of his entire subsequent foreign-policy record."
+        ],
+        "intents": [
+            "historical_question",
+            "achievements"
+        ],
+        "keywords": [
+            "nobel",
+            "peace prize",
+            "award"
+        ],
+        "relatedRecords": [
+            "K025"
+        ],
+        "sourceIds": [
+            "B18"
+        ]
+    },
+    {
+        "id": "K027",
+        "topic": "foreign_policy",
+        "subtopic": "national_security",
+        "facts": [
+            "Osama bin Laden was killed in a US operation in 2011.",
+            "National security objectives must be assessed alongside civilian harm, privacy, legal authority and accountability concerns.",
+            "The research does not support detailed legal or quantitative claims about surveillance or civilian harm."
+        ],
+        "intents": [
+            "historical_question",
+            "explanation"
+        ],
+        "keywords": [
+            "national security",
+            "counterterrorism",
+            "bin laden",
+            "surveillance",
+            "privacy",
+            "drones"
+        ],
+        "relatedRecords": [
+            "K023",
+            "K028"
+        ],
+        "sourceIds": [
+            "B06",
+            "B12",
+            "B14",
+            "B19"
+        ]
+    },
+    {
+        "id": "K028",
+        "topic": "foreign_policy",
+        "subtopic": "guantanamo",
+        "facts": [
+            "Obama sought to close Guantanamo, but the facility remained open when he left office."
+        ],
+        "intents": [
+            "historical_question",
+            "challenges"
+        ],
+        "keywords": [
+            "guantanamo",
+            "detention",
+            "closure"
+        ],
+        "relatedRecords": [
+            "K027"
+        ],
+        "sourceIds": [
+            "B12",
+            "B14",
+            "B19"
+        ]
+    },
+    {
+        "id": "K029",
+        "topic": "biography",
+        "subtopic": "interests",
+        "facts": [
+            "Obama played basketball at school and described recreational basketball as president.",
+            "In a 2009 interview he mentioned golf, novels and family time as relaxation activities.",
+            "In a 2015 public question-and-answer session he discussed his school interests in history and literature."
+        ],
+        "intents": [
+            "biography",
+            "historical_question"
+        ],
+        "keywords": [
+            "basketball",
+            "golf",
+            "novels",
+            "hobbies",
+            "sports",
+            "reading",
+            "history",
+            "literature"
+        ],
+        "relatedRecords": [
+            "K003",
+            "K030"
+        ],
+        "sourceIds": [
+            "B04",
+            "B20",
+            "B21"
+        ]
+    },
+    {
+        "id": "K030",
+        "topic": "family",
+        "subtopic": "family_time",
+        "facts": [
+            "In a 2009 presidential interview Obama described time with his children and family as important to relaxation."
+        ],
+        "intents": [
+            "biography",
+            "historical_question"
+        ],
+        "keywords": [
+            "family time",
+            "relaxation",
+            "children",
+            "relax"
+        ],
+        "relatedRecords": [
+            "K003",
+            "K029"
+        ],
+        "sourceIds": [
+            "B20"
+        ]
+    },
+    {
+        "id": "K031",
+        "topic": "leadership",
+        "subtopic": "public_positions",
+        "facts": [
+            "In his farewell address Obama defended representative democracy, civic participation, equality under law, evidence-based debate, economic opportunity, international cooperation and civil liberties.",
+            "He acknowledged persistent racial inequality and political division and linked national progress to collective action."
+        ],
+        "intents": [
+            "historical_question",
+            "explanation"
+        ],
+        "keywords": [
+            "beliefs",
+            "leadership",
+            "democracy",
+            "civic participation",
+            "optimism",
+            "values"
+        ],
+        "relatedRecords": [
+            "K018",
+            "K032",
+            "K033"
+        ],
+        "sourceIds": [
+            "B17"
+        ]
+    },
+    {
+        "id": "K032",
+        "topic": "speeches",
+        "subtopic": "presidential_addresses",
+        "facts": [
+            "Obama delivered inaugural addresses on 20 January 2009 and 21 January 2013.",
+            "He delivered his farewell address in Chicago on 10 January 2017."
+        ],
+        "intents": [
+            "historical_question",
+            "explanation"
+        ],
+        "keywords": [
+            "speech",
+            "inaugural",
+            "inauguration",
+            "farewell",
+            "address",
+            "2009 inaugural",
+            "2013 inaugural"
+        ],
+        "relatedRecords": [
+            "K010",
+            "K031"
+        ],
+        "sourceIds": [
+            "S001",
+            "S011",
+            "S023",
+            "B17"
+        ]
+    },
+    {
+        "id": "K033",
+        "topic": "legacy",
+        "subtopic": "historical_significance",
+        "facts": [
+            "Obama’s election was a landmark in racial representation in American government.",
+            "His presidency is associated with economic recovery, health-insurance reform, civil-rights policy changes and multilateral diplomacy.",
+            "Its legacy also includes incomplete reforms, controversy over national security and executive power, and continuing political division."
+        ],
+        "intents": [
+            "historical_question",
+            "achievements",
+            "challenges"
+        ],
+        "keywords": [
+            "legacy",
+            "achievements",
+            "impact",
+            "accomplishments",
+            "success",
+            "failures"
+        ],
+        "relatedRecords": [
+            "K010",
+            "K013",
+            "K015",
+            "K018",
+            "K020",
+            "K025"
+        ],
+        "sourceIds": [
+            "B03",
+            "B19"
+        ]
+    },
+    {
+        "id": "K034",
+        "topic": "legacy",
+        "subtopic": "after_office",
+        "facts": [
+            "After leaving office Obama pursued civic leadership initiatives through the Obama Foundation."
+        ],
+        "intents": [
+            "historical_question",
+            "explanation"
+        ],
+        "keywords": [
+            "after presidency",
+            "after office",
+            "obama foundation",
+            "retirement"
+        ],
+        "relatedRecords": [
+            "K033"
+        ],
+        "sourceIds": [
+            "B22"
+        ]
+    }
+]
