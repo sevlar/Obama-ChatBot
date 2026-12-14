@@ -1,18 +1,19 @@
 
+import { hasSession } from "../engine/contextManager.js";
+
 const MAX_MESSAGE_LENGTH = 2000;
 
 /**
- * Validates incoming chat messages before
- * passing them to the chat controller.
- *
- * @param {import("express").Request} req
- * @param {import("express").Response} res
- * @param {import("express").NextFunction} next
+ * Validates incoming messages and conversation sessions.
  */
 export function validateMessage(req, res, next) {
-    const text = req.body?.text;
+    const { sessionId, message } = req.body ?? {};
 
-    if (typeof text !== "string" || !text.trim()) {
+    // Validate message content
+    if (
+        typeof message !== "string" ||
+        !message.trim()
+    ) {
         return res.status(400).json({
             success: false,
             error: {
@@ -22,7 +23,8 @@ export function validateMessage(req, res, next) {
         });
     }
 
-    if (text.length > MAX_MESSAGE_LENGTH) {
+    // Validate message length
+    if (message.length > MAX_MESSAGE_LENGTH) {
         return res.status(400).json({
             success: false,
             error: {
@@ -31,6 +33,37 @@ export function validateMessage(req, res, next) {
             }
         });
     }
+
+    // Validate session identifier
+    if (
+        typeof sessionId !== "string" ||
+        !sessionId.trim()
+    ) {
+        return res.status(400).json({
+            success: false,
+            error: {
+                code: "INVALID_SESSION",
+                message: "A valid conversation session is required."
+            }
+        });
+    }
+
+    // Verify that the session exists
+    if (!hasSession(sessionId)) {
+        return res.status(404).json({
+            success: false,
+            error: {
+                code: "SESSION_NOT_FOUND",
+                message: "The conversation session does not exist."
+            }
+        });
+    }
+
+    // Store validated request data
+    req.validatedMessage = {
+        sessionId,
+        message: message.trim()
+    };
 
     next();
 }

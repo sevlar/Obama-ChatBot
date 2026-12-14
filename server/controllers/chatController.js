@@ -1,23 +1,50 @@
 
+import { randomUUID } from "node:crypto";
+
+import {
+    generateResponse,
+    isValidResponse
+} from "../engine/conversationEngine.js";
+
+import {
+    getDefaultSuggestions
+} from "../engine/suggestionEngine.js";
+
 /**
- * Handles incoming chat messages and returns
- * the chatbot's response.
- *
- * @param {import("express").Request} req
- * @param {import("express").Response} res
+ * Generates a conversational response using
+ * the current session and conversation engine.
  */
 export function handleMessage(req, res) {
-    const { text } = req.body;
+    const {
+        sessionId,
+        message
+    } = req.validatedMessage;
 
-    let message;
+    // Generate a session-aware response
+    const result = generateResponse(message, {
+        sessionId
+    });
 
-    if (text === "hello world") {
-        message = "The world is ending";
-    } else {
-        message = `Client typed "${text}". This is the server's default response.`;
+    // Verify the generated response
+    if (!isValidResponse(result)) {
+        throw new Error(
+            "The conversation engine returned an invalid response."
+        );
     }
 
-    return res.status(200).json({ message });
+    // Return structured conversational data
+    return res.status(200).json({
+        success: true,
+        sessionId,
+        response: {
+            id: randomUUID(),
+            message: result.message,
+            topic: result.metadata.topic ?? null,
+            intent: result.metadata.intent ?? "unknown",
+            sources: result.sources,
+            suggestions: result.suggestions ?? []
+        }
+    });
 }
 
 /**
@@ -28,3 +55,15 @@ export function getHealth(req, res) {
         status: "ok"
     });
 }
+
+
+/**
+ * Returns the initial conversation suggestions.
+ */
+export function getTopics(req, res) {
+    return res.status(200).json({
+        success: true,
+        suggestions: getDefaultSuggestions()
+    });
+}
+

@@ -1,103 +1,301 @@
-# API and structured data design
+
+# API and Structured Data Design
 
 ## Purpose and scope
 
-The React frontend communicates with the Express backend through JSON REST endpoints. The existing `/api/message` endpoint is retained and extended. The rule-based engine uses curated data, without a database or external LLM. This document describes proposed behaviour, not completed implementation.
+The React frontend communicates with the Express backend
+through JSON REST endpoints.
 
-## API contracts
+The chatbot uses a rule-based conversation engine supported
+by curated historical knowledge, general conversation
+patterns, personality rules and contextual branching.
 
-| Method | Endpoint | Request | Successful response |
-|---|---|---|---|
-| POST | `/api/session` | Empty JSON object | 201: sessionId |
-| POST | `/api/message` | sessionId, message | 200: sessionId, response |
-| DELETE | `/api/session/:sessionId` | Session ID in path | 204: no body |
-| GET | `/api/topics` | None | 200: topics array |
-| GET | `/api/health` | None | 200: status |
+No external language model or database is required.
 
-Example message request:
+## Implemented API endpoints
 
-```json
-{"sessionId":"session-123","message":"Tell me about your presidency."}
-```
+| Method | Endpoint | Successful response |
+|---|---|---|
+| POST | `/api/session` | 201: Session identifier |
+| POST | `/api/message` | 200: Conversational response |
+| DELETE | `/api/session/:sessionId` | 200: Deletion confirmation |
+| GET | `/api/topics` | 200: Initial suggestions |
+| GET | `/api/health` | 200: Operational status |
 
-Illustrative response (identifiers and content are placeholders):
+## Session creation
+
+POST /api/session
+
+Response:
 
 ```json
 {
-  "success": true,
-  "sessionId": "session-123",
-  "response": {
-    "id": "response-001",
-    "message": "Generated conversational response",
-    "topic": "presidency",
-    "intent": "historical_question",
-    "sources": ["SRC-001"],
-    "suggestions": ["What were your achievements?", "What challenges did you face?"]
-  }
+    "success": true,
+    "sessionId": "generated-uuid"
 }
 ```
 
-Source IDs refer to approved source records. To render citations without an additional endpoint, the implementation should resolve these IDs into source objects containing `id`, `title` and `url` in the response; the example above illustrates the internal references. General conversation may have an empty sources array and a null topic. Suggestions are strings, with up to three per response.
+Each session receives an independent server-generated UUID.
+
+## Message processing
+
+POST /api/message
+
+Request:
+
+```json
+{
+    "sessionId": "generated-uuid",
+    "message": "Tell me about your presidency."
+}
+```
+
+Illustrative response:
+
+```json
+{
+    "success": true,
+    "sessionId": "generated-uuid",
+    "response": {
+        "id": "response-uuid",
+        "message": "Generated conversational response",
+        "topic": "presidency",
+        "intent": "historical_question",
+        "sources": [
+            {
+                "id": "SRC-001",
+                "title": "Historical source title",
+                "publisher": "Source publisher",
+                "url": "https://example.com"
+            }
+        ],
+        "suggestions": [
+            {
+                "id": "suggestion-001",
+                "label": "Explore achievements",
+                "message": "What were your achievements?",
+                "intent": "achievements"
+            }
+        ]
+    }
+}
+```
+
+Identifiers and historical source details in this example
+are illustrative.
+
+Historical source references are resolved into structured
+source objects before being returned to the frontend.
+
+General conversation may contain an empty sources array
+and a null historical topic.
+
+Historical relevance determines the response pathway,
+not whether a valid message receives a response.
+
+## Session deletion
+
+DELETE /api/session/:sessionId
+
+Response:
+
+```json
+{
+    "success": true,
+    "message": "Conversation session deleted."
+}
+```
+
+Deleting an unknown session returns HTTP 404.
+
+## Initial conversation suggestions
+
+GET /api/topics
+
+Returns a success indicator and a suggestions array
+retrieved from conversationFlows.json.
+
+Each suggestion contains an identifier, display label,
+submitted message and associated intent.
+
+## Backend health
+
+GET /api/health
+
+Response:
+
+```json
+{
+    "status": "ok"
+}
+```
 
 ## Request lifecycle
 
 ```mermaid
 sequenceDiagram
     participant R as React
+    participant S as API Service
     participant A as Express API
-    participant E as Conversation engine
-    participant D as JSON data
-    R->>A: POST /api/message
-    A->>A: Validate request and session
-    A->>E: Message and context
-    E->>D: Retrieve relevant patterns and knowledge
-    D-->>E: Approved content and rules
+    participant E as Conversation Engine
+    participant D as JSON Data
+
+    R->>S: Submit message
+    S->>A: POST /api/message
+    A->>A: Validate message and session
+    A->>E: Generate session-aware response
+    E->>D: Retrieve relevant knowledge
+    D-->>E: Historical facts and patterns
     E->>E: Construct response and update context
-    E-->>A: Message, sources, suggestions
-    A-->>R: JSON response
+    E-->>A: Message, sources and suggestions
+    A-->>S: Structured JSON response
+    S-->>R: Validated response
+    R->>R: Update conversation interface
 ```
 
 ## Runtime data
 
-Research remains separate from runtime data. The following schemas are conceptual field definitions to be refined during implementation.
+Research resources remain separate from runtime data.
 
-| File | Proposed fields |
+| File | Responsibility |
 |---|---|
-| knowledge.json | id, topicId, subtopic, date, fact, keywords, supportedIntents, sourceIds, relatedRecordIds |
-| intents.json | id, patterns, keywords |
-| topics.json | id, label, aliases, primaryKeywords, relatedKeywords |
-| personality.json | id, applicableIntents, rule, constraints |
-| generalConversation.json | id, intentIds, patterns, responseTemplateIds |
-| responseTemplates.json | id, applicableIntents, structure, requiredFields |
-| conversationFlows.json | id, topicId, stage, transitions, suggestions |
-| sources.json | id, title, publisher, url, date |
+| knowledge.json | Historical facts and source references |
+| sources.json | Historical source information |
+| intents.json | Intent classification rules |
+| topics.json | Topic recognition and matching |
+| personality.json | Personality traits and tone configuration |
+| generalConversation.json | Everyday conversational patterns |
+| responseTemplates.json | Response construction templates |
+| conversationFlows.json | Initial suggestions and contextual branches |
 
-Topic and intent IDs connect recognition to knowledge and general conversation. Knowledge records reference sources by ID. Personality rules and templates shape both historical and everyday replies. Conversation flows provide contextual progression. Validate unique IDs, references and required fields before use. Historical content must remain traceable to reviewed research; do not invent personal experiences or quotations.
+Knowledge records reference sources through unique identifiers.
+
+Personality rules and response templates shape historical
+and general conversational responses.
+
+Historical information must remain traceable to reviewed
+research. Personal experiences, opinions and authentic
+quotations must not be invented.
 
 ## Session state
 
-Temporary server-side state contains sessionId, activeTopic, activeSubtopic, previousIntent, conversationStage, recentResponseIds and lastActivity. React holds the visible message history. A restart clears both and creates a new session. Server restart loses in-memory state. Explicit new topics take precedence over earlier context.
+Conversation sessions are stored temporarily in server memory.
 
-No permanent conversation history is stored. A 30-minute inactivity timeout is proposed but explicitly deferred until the end of the project tasks; it is not a current implementation requirement. Revisit cleanup and expiry handling then.
+The context manager maintains:
+
+- Session identifier
+- Current and previous historical topics
+- Last recognised intent
+- Previously retrieved historical record identifiers
+- Last response opening
+- Recent conversation history
+- Message count
+- Creation timestamp
+- Last activity timestamp
+
+Each session retains a maximum of ten recent exchanges.
+
+The React frontend maintains the visible conversation history.
+
+Restarting a conversation clears the visible history,
+attempts to delete the previous backend session and
+creates a new session.
+
+Restarting the backend removes existing in-memory sessions.
+
+No permanent conversation history is stored.
+
+A 30-minute inactivity timeout remains proposed and is
+explicitly deferred until the end of the project tasks.
 
 ## Validation and error handling
 
-| Condition | Proposed behaviour |
-|---|---|
-| Unrecognised topic or low score | 200; respond using general conversational patterns |
-| Missing historical facts | 200; acknowledge knowledge limitation naturally |
-| Empty, non-string or malformed message | 400; controlled validation error |
-| Message exceeds 2,000 characters | 400; explain limit |
-| Unknown session | 404; frontend offers a fresh session |
-| Backend unavailable | Frontend preserves input and offers retry |
-| Unexpected error | 500; generic public error, no stack trace |
+| Condition | HTTP status | Error code |
+|---|---|---|
+| Empty, missing or non-string message | 400 | INVALID_MESSAGE |
+| Message exceeds 2000 characters | 400 | MESSAGE_TOO_LONG |
+| Missing or invalid session identifier | 400 | INVALID_SESSION |
+| Unknown or deleted session | 404 | SESSION_NOT_FOUND |
+| Malformed JSON | 400 | INVALID_JSON |
+| Oversized request body | 413 | REQUEST_TOO_LARGE |
+| Unexpected server error | 500 | INTERNAL_SERVER_ERROR |
 
-Error example: `{"success":false,"error":{"code":"INVALID_MESSAGE","message":"Enter a valid message."}}`.
+Error response example:
 
-## Proposed limits and safeguards
+```json
+{
+    "success": false,
+    "error": {
+        "code": "INVALID_MESSAGE",
+        "message": "Enter a valid message."
+    }
+}
+```
 
-Maximum message length: 2,000 characters. Recent response IDs: 10. Suggestions: up to 3. Use server-generated unpredictable session IDs, bounded JSON request bodies, safe text rendering and validated citation URLs. Do not expose internal errors. These safeguards and limits require implementation and testing; they are not verified results.
+Unrecognised topics and low historical relevance do not
+cause valid requests to be rejected.
+
+## Frontend API integration
+
+The chatApi.js service centralises HTTP communication,
+response validation and structured error handling.
+
+The useChat.js hook manages conversation initialisation,
+session identifiers, message submission, loading states,
+retry behaviour and conversation restart.
+
+During development, Vite proxies requests beginning with
+/api to the Express backend on port 3001.
+
+Production hosting requires equivalent API routing.
+
+## Network recovery
+
+Failed requests preserve the visible conversation.
+
+Retry resubmits the failed message without creating a
+duplicate visible user message.
+
+When a backend session is lost, a replacement session
+can be created. The user is informed that earlier
+conversation context may no longer be available.
+
+Pending message requests can be cancelled during restart.
+
+Outdated responses are prevented from appearing in a
+new conversation through request identifier checks.
+
+## Implemented limits and safeguards
+
+- Maximum message length: 2000 characters.
+- Maximum JSON request body: 32 KB.
+- Maximum stored exchanges per session: 10.
+- Maximum suggestions per response: 3.
+- Server-generated UUID session identifiers.
+- Structured request validation.
+- Generic public responses for unexpected server errors.
+- Safe text rendering and citation URL validation.
+
+## Remaining considerations
+
+- Automatic session expiry and cleanup.
+- Broader API security protections.
+- Production deployment configuration.
+- Request timeouts.
+- Server-side duplicate request prevention.
+- Historical response quality and personality refinement.
+
+These considerations remain subject to later project review.
 
 ## Design rationale
 
-Separating API contracts, conversational logic and structured data supports maintainability and independent testing. Matching scores guide retrieval, never rejection of valid conversation. Response depth follows the user's question and available evidence, not score alone. The consistent response contract supports both casual conversation and detailed historical discussion. The proposed endpoint status codes, field names and source resolution approach are design defaults subject to implementation review.
+Separating the API, conversation engine, session management,
+structured data and frontend interface improves maintainability
+and supports independent testing.
+
+The consistent API response structure allows historical
+discussion and everyday conversation to use the same
+communication pathway.
+
+The conversation engine can be refined without requiring
+changes to the frontend communication architecture.
