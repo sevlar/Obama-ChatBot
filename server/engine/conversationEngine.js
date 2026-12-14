@@ -196,20 +196,20 @@ export function generateResponse(
         );
     }
 
-    // Generate optional conversational branches.
-const suggestions = includeSuggestions
-    ? generateSuggestions(
-        response,
-        context,
-        {
-            limit: suggestionLimit,
-            currentMessage: text
-        }
-    )
-    : [];
+        // Generate optional conversational branches.
+    const suggestions = includeSuggestions
+        ? generateSuggestions(
+            response,
+            context,
+            {
+                limit: suggestionLimit,
+                currentMessage: text
+            }
+        )
+        : [];
 
-return {
-    ...response,
-    suggestions
-};
+    return {
+        ...response,
+        suggestions
+    };
 }

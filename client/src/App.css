@@ -776,3 +776,13 @@
 .retry-button:hover:not(:disabled) {
     background-color: var(--color-user);
 }
+
+/* Backend connection status */
+
+.connection-status {
+    margin-bottom: 12px;
+    color: var(--color-muted);
+    font-size: 0.8rem;
+    text-align: center;
+    line-height: 1.5;
+}

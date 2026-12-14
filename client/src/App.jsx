@@ -13,6 +13,7 @@ function App() {
     const {
         messages,
         isLoading,
+        isInitialising,
         error,
         sendMessage,
         retryMessage,
@@ -22,56 +23,63 @@ function App() {
     const [composerVersion, setComposerVersion] =
         useState(0);
 
-    // Confirm before clearing an existing conversation
+    const inputDisabled =
+        isLoading ||
+        isInitialising ||
+        Boolean(error);
+
     function handleRestart() {
         if (messages.length > 1) {
             const confirmed = window.confirm(
                 "Restart this conversation? Your current conversation will be cleared."
             );
 
-            if (!confirmed) {
-                return;
-            }
+            if (!confirmed) return;
         }
 
-        restartConversation();
+        void restartConversation();
 
-        // Clear any unsent text in the composer
-        setComposerVersion((version) => version + 1);
+        setComposerVersion(version => version + 1);
     }
 
     return (
         <main className="app">
 
-            {/* Application header */}
             <ChatHeader
                 onRestart={handleRestart}
+                restartDisabled={isInitialising}
             />
 
-            {/* Conversation history */}
             <ChatWindow
                 messages={messages}
                 onSuggestionSelect={sendMessage}
-                suggestionsDisabled={isLoading}
+                suggestionsDisabled={inputDisabled}
                 isLoading={isLoading}
                 error={error}
                 onRetry={retryMessage}
             />
 
-            {/* Message composer */}
             <footer className="chat-footer">
+
+                {isInitialising && (
+                    <p
+                        className="connection-status"
+                        role="status"
+                    >
+                        Connecting to the chatbot...
+                    </p>
+                )}
 
                 <MessageInput
                     key={composerVersion}
                     onSend={sendMessage}
-                    disabled={isLoading}
+                    disabled={inputDisabled}
                 />
 
                 <p className="simulation-disclosure">
-                    Educational simulation inspired by
-                    Barack Obama's public communication
-                    style. Responses are not authentic
-                    quotations.
+                    Educational simulation inspired by Barack
+                    Obama's public communication style.
+                    Responses are not authentic quotations.
                 </p>
 
             </footer>
