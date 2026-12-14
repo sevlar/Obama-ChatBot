@@ -6,7 +6,7 @@ The application is an educational simulation, not Barack Obama himself. Construc
 
 ## Development status
 
-Stages 1–8 implementation and refinement are complete; documentation and merge are pending. Final review and submission remain Stage 9. The developer confirmed the corrected 660-test run after an initial 659/660 result.
+Stages 1–8 implementation and refinement are complete. A confirmed correct 660-test run.
 
 ## Implemented functionality
 
