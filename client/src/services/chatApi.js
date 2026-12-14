@@ -24,63 +24,38 @@ async function request(endpoint, options = {}) {
         signal
     } = options;
 
+    const timeout = AbortSignal.timeout(15000);
+    const requestSignal = signal
+        ? AbortSignal.any([signal, timeout])
+        : timeout;
     let response;
-
-    try {
-        response = await fetch(
-            `${API_BASE_URL}${endpoint}`,
-            {
-                method,
-                signal,
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                ...(body !== undefined
-                    ? { body: JSON.stringify(body) }
-                    : {})
-            }
-        );
-    } catch (error) {
-        // Preserve intentional request cancellation
-        if (error.name === "AbortError") {
-            throw error;
-        }
-
-        throw new ApiError(
-            "Unable to connect to the chatbot server.",
-            "NETWORK_ERROR"
-        );
-    }
-
     let data;
-
     try {
+        response = await fetch(`${API_BASE_URL}${endpoint}`, {
+            method,
+            signal: requestSignal,
+            headers: { "Content-Type": "application/json" },
+            ...(body !== undefined ? { body: JSON.stringify(body) } : {})
+        });
         data = await response.json();
     } catch (error) {
-        if (error.name === "AbortError") {
-            throw error;
+        if (signal?.aborted) throw error;
+        if (timeout.aborted) {
+            throw new ApiError("The server took too long to respond. Please try again.", "REQUEST_TIMEOUT");
         }
-
-        throw new ApiError(
-            "The server returned an invalid response.",
-            "INVALID_RESPONSE",
-            response.status
-        );
+        if (error.name === "AbortError") throw error;
+        if (!response) {
+            throw new ApiError("Unable to connect to the chatbot server.", "NETWORK_ERROR");
+        }
+        throw new ApiError("The server returned an invalid response.", "INVALID_RESPONSE", response.status);
     }
-
-    // Handle unsuccessful backend responses
     if (!response.ok || data?.success === false) {
         throw new ApiError(
-            data?.error?.message ??
-                "The request could not be completed.",
-
-            data?.error?.code ??
-                "REQUEST_FAILED",
-
+            data?.error?.message ?? "The request could not be completed.",
+            data?.error?.code ?? "REQUEST_FAILED",
             response.status
         );
     }
-
     return data;
 }
 

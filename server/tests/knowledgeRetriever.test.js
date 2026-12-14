@@ -10,7 +10,8 @@ import {
     retrieveGeneralConversation,
     retrieveKnowledge,
     resolveContextualIntent,
-    scoreContextualRecord
+    scoreContextualRecord,
+    matchesHistoricalDirection
 } from "../engine/knowledgeRetriever.js";
 
 test("Retrieves a historical record by ID", () => {
@@ -627,3 +628,216 @@ test("Contextual retrieval does not modify supplied context", () => {
     assert.deepEqual(context, original);
 });
 
+
+
+/* Stage 8 — Historical retrieval refinement */
+
+test("Recognises healthcare challenge direction", () => {
+    assert.equal(
+        matchesHistoricalDirection(
+            "What difficulties did you face?",
+            "challenges",
+            getRecordById("K017")
+        ),
+        true
+    );
+});
+
+test("Recognises presidential challenge direction", () => {
+    assert.equal(
+        matchesHistoricalDirection(
+            "What challenges did you face?",
+            "challenges",
+            getRecordById("K020")
+        ),
+        true
+    );
+});
+
+test("Recognises historical outcome direction", () => {
+    assert.equal(
+        matchesHistoricalDirection(
+            "Was Obamacare successful?",
+            "achievements",
+            getRecordById("K016")
+        ),
+        true
+    );
+});
+
+test("Recognises explicitly requested objectives", () => {
+    assert.equal(
+        matchesHistoricalDirection(
+            "What was the purpose of Obamacare?",
+            "explanation",
+            getRecordById("K015")
+        ),
+        true
+    );
+});
+
+test("General explanations do not force objectives", () => {
+    assert.equal(
+        matchesHistoricalDirection(
+            "What is Obamacare?",
+            "explanation",
+            getRecordById("K015")
+        ),
+        false
+    );
+});
+
+test("Unrelated records do not match historical direction", () => {
+    assert.equal(
+        matchesHistoricalDirection(
+            "What challenges did you face?",
+            "challenges",
+            getRecordById("K010")
+        ),
+        false
+    );
+});
+
+test("Missing records are handled safely", () => {
+    assert.equal(
+        matchesHistoricalDirection(
+            "What challenges did you face?",
+            "challenges",
+            null
+        ),
+        false
+    );
+});
+
+test("Historical direction contributes to record relevance", () => {
+    const result = scoreRecord(
+        "What challenges did you face as president?",
+        "challenges",
+        getRecordById("K020")
+    );
+
+    assert.equal(result.directionMatched, true);
+    assert.ok(result.score >= 8);
+});
+
+const refinedRetrievalExamples = [
+    [
+        "What challenges did you face as president?",
+        "K020"
+    ],
+    [
+        "What difficulties did you face during your presidency?",
+        "K020"
+    ],
+    [
+        "What obstacles did you face as president?",
+        "K020"
+    ],
+    [
+        "Was Obamacare successful?",
+        "K016"
+    ],
+    [
+        "What were the benefits of Obamacare?",
+        "K016"
+    ],
+    [
+        "What were the limitations of Obamacare?",
+        "K017"
+    ],
+    [
+        "What difficulties did you face with Obamacare?",
+        "K017"
+    ],
+    [
+        "What was the purpose of Obamacare?",
+        "K015"
+    ],
+    [
+        "What were the objectives of Obamacare?",
+        "K015"
+    ],
+    [
+        "Tell me about your presidency",
+        "K010"
+    ],
+    [
+        "Tell me about your first term",
+        "K011"
+    ],
+    [
+        "Tell me about your second term",
+        "K012"
+    ],
+    [
+        "What is Obamacare?",
+        "K015"
+    ],
+    [
+        "Tell me about healthcare marketplaces",
+        "K016"
+    ]
+];
+
+for (const [message, expectedId] of refinedRetrievalExamples) {
+    test(`Refined retrieval: ${message}`, () => {
+        const result = retrieveKnowledge(message);
+
+        assert.equal(result.mode, "historical");
+        assert.equal(
+            result.records[0].record.id,
+            expectedId
+        );
+    });
+}
+
+test("Directional retrieval preserves source attribution", () => {
+    const result = retrieveKnowledge(
+        "What challenges did you face as president?"
+    );
+
+    const expectedIds = getRecordById("K020").sourceIds;
+
+    assert.ok(result.sources.length > 0);
+
+    assert.deepEqual(
+        result.sources.map(source => source.id).sort(),
+        [...expectedIds].sort()
+    );
+});
+
+test("Directional retrieval remains within the selected topic", () => {
+    const result = retrieveKnowledge(
+        "What challenges did you face as president?",
+        {
+            limit: 3,
+            expandRelated: true
+        }
+    );
+
+    assert.ok(result.records.length > 0);
+
+    assert.ok(
+        result.records.every(item =>
+            item.record.topic === "presidency"
+        )
+    );
+});
+
+test("Directional retrieval does not force unfamiliar topics", () => {
+    const result = retrieveKnowledge(
+        "What are the challenges of quantum computing?"
+    );
+
+    assert.notEqual(result.mode, "historical");
+    assert.equal(result.records.length, 0);
+});
+
+test("Everyday questions remain conversational", () => {
+    const result = retrieveKnowledge(
+        "What is your favourite movie?"
+    );
+
+    assert.equal(result.mode, "general");
+    assert.equal(result.records.length, 0);
+});

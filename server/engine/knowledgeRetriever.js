@@ -73,6 +73,49 @@ export function getRelatedRecords(record) {
         .filter(Boolean);
 }
 
+
+/**
+ * Determines whether a historical record directly
+ * addresses the requested conversational direction.
+ */
+export function matchesHistoricalDirection(
+    message,
+    intent,
+    record
+) {
+    const subtopic = record?.subtopic ?? "";
+
+    if (intent === "challenges") {
+        return subtopic.includes("challenges");
+    }
+
+    if (intent === "achievements") {
+        return subtopic === "outcomes";
+    }
+
+    if (intent === "explanation") {
+        const objectivePhrases = [
+            "objective",
+            "objectives",
+            "purpose",
+            "goal",
+            "goals",
+            "aim",
+            "aims"
+        ];
+
+        return (
+            subtopic === "objectives" &&
+            objectivePhrases.some(phrase =>
+                containsPhrase(message, phrase)
+            )
+        );
+    }
+
+    return false;
+}
+
+
 /**
  * Scores an individual historical record.
  */
@@ -91,7 +134,15 @@ export function scoreRecord(message, intent, record) {
         const phrase = ` ${keyword} `;
 
         if (remaining.includes(phrase)) {
-            score += 3;
+            const wordCount = keyword.split(/\s+/).length;
+
+            const specificityBonus = Math.min(
+                wordCount - 1,
+                2
+            );
+
+            score += 3 + specificityBonus;
+
             matchedKeywords.push(keyword);
 
             remaining = remaining
@@ -117,18 +168,14 @@ export function scoreRecord(message, intent, record) {
         score += 2;
     }
 
-    if (
-        intent === "challenges" &&
-        record.subtopic.includes("challenges")
-    ) {
-        score += 4;
-    }
+    const directionMatched = matchesHistoricalDirection(
+        message,
+        intent,
+        record
+    );
 
-    if (
-        intent === "achievements" &&
-        record.subtopic === "outcomes"
-    ) {
-        score += 4;
+    if (directionMatched) {
+        score += 8;
     }
 
     return {
@@ -136,7 +183,8 @@ export function scoreRecord(message, intent, record) {
         score,
         matchedKeywords,
         subtopicMatched,
-        intentMatched
+        intentMatched,
+        directionMatched
     };
 }
 
@@ -201,7 +249,15 @@ export function resolveContextualIntent(
         "results",
         "achievements",
         "impact",
-        "benefits"
+        "benefits",
+        "successful",
+        "success",
+        "was it effective",
+        "did it work",
+        "did it help",
+        "did it succeed",
+        "did it make a difference",
+        "what did it achieve"
     ];
 
     const explanationPhrases = [
@@ -344,6 +400,77 @@ export function scoreContextualRecord(
     };
 }
 
+
+/**
+ * Expands selected historical records using explicitly
+ * related records within the same historical topic.
+ *
+ * Primary records retain priority. Expansion respects
+ * the requested record limit and avoids duplicates.
+ */
+export function expandRelatedRecords(
+    selected = [],
+    message = "",
+    intent = "unknown",
+    limit = 3
+) {
+    if (!Array.isArray(selected) || selected.length === 0) {
+        return [];
+    }
+
+    const maximum = Number.isInteger(limit)
+        ? Math.max(1, Math.min(limit, 5))
+        : 1;
+
+    const expanded = selected.slice(0, maximum);
+
+    if (expanded.length >= maximum) {
+        return expanded;
+    }
+
+    const primaryTopic = expanded[0].record.topic;
+
+    const selectedIds = new Set(
+        expanded.map(item => item.record.id)
+    );
+
+    const relatedRecords = expanded.flatMap(
+        item => getRelatedRecords(item.record)
+    );
+
+    const uniqueRelatedRecords = [
+        ...new Map(
+            relatedRecords.map(record => [
+                record.id,
+                record
+            ])
+        ).values()
+    ];
+
+    const candidates = uniqueRelatedRecords
+        .filter(record =>
+            record.topic === primaryTopic &&
+            !selectedIds.has(record.id)
+        )
+        .map(record => ({
+            ...scoreRecord(message, intent, record),
+            relatedExpansion: true
+        }))
+        .sort((a, b) => b.score - a.score);
+
+    for (const candidate of candidates) {
+        if (expanded.length >= maximum) {
+            break;
+        }
+
+        expanded.push(candidate);
+        selectedIds.add(candidate.record.id);
+    }
+
+    return expanded;
+}
+
+
 /**
  * Retrieves relevant historical records and sources.
  *
@@ -460,9 +587,14 @@ export function retrieveKnowledge(
         .filter(item =>
             isContextual ||
             item.matchedKeywords.length > 0 ||
-            item.subtopicMatched
+            item.subtopicMatched ||
+            item.directionMatched
         )
-        .sort((a, b) => b.score - a.score);
+        .sort((a, b) =>
+            Number(b.directionMatched) -
+            Number(a.directionMatched) ||
+            b.score - a.score
+        );
 
     if (rankedRecords.length === 0) {
         result.mode = "clarification";
@@ -475,7 +607,16 @@ export function retrieveKnowledge(
         ? Math.max(1, Math.min(requestedLimit, 5))
         : 1;
 
-    const selected = rankedRecords.slice(0, limit);
+    const initialSelection = rankedRecords.slice(0, limit);
+
+    const selected = options.expandRelated === true
+        ? expandRelatedRecords(
+            initialSelection,
+            message,
+            intent.intent,
+            limit
+        )
+        : initialSelection;
 
     const selectedIds = new Set(
         selected.map(item => item.record.id)

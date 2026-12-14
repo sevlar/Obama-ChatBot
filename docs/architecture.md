@@ -4,7 +4,7 @@
 
 The application is an educational simulation of Barack Obama's public communication style. It extends the supplied React and Express chatbot with free-text input, contextual follow-ups, historical citations, suggested topics and a responsive interface. The core uses structured data and application logic, without an external LLM. Accounts, persistent history, feedback, exports and voice are outside scope.
 
-## Proposed architecture
+## Implemented architecture
 
 ```mermaid
 flowchart TD
@@ -29,7 +29,7 @@ flowchart TD
     E -->|Yes| F[Retrieve facts and sources]
     F --> G[Select personality rules and response template]
     G --> H[Build response]
-    E -->|No| I[Clarify or provide fallback]
+    E -->|No| I[General patterns, simulated preferences or fallback]
     H --> J[Update session context]
     I --> J
     J --> K[Return response and suggested topics]
@@ -39,7 +39,7 @@ Explicit new topics take precedence over inherited context. Ambiguous or unsuppo
 
 ## State management
 
-React maintains visible messages, loading state and a session identifier. Express maintains temporary per-session context: active topic, previous intent and subtopic, conversation stage, recent response IDs and last activity. Restart clears the visible history and server-side context. Inactive sessions expire; server restarts lose temporary context. Session limits and expiry settings will be defined during API and security design.
+React maintains visible messages, loading state and a session identifier. Express maintains isolated in-memory sessions with historical and general topic state, last intent, record IDs, last opening, general pattern and response, active mode, recent exchanges and timestamps. Restart clears visible history and attempts backend deletion. Server restart removes sessions. The limit is 1,000 sessions and ten recent exchanges per session. Automatic inactivity expiry is not yet implemented.
 
 ## Design rationale
 
@@ -56,6 +56,9 @@ React maintains visible messages, loading state and a session identifier. Expres
 
 ## Limitations and verification
 
-Free-text recognition is bounded by supported topics and patterns. Public speeches do not establish private personality. Historical claims must link to curated sources. Planned tests will cover intent matching, context isolation, fallback behaviour, source traceability and client/server integration. These are design intentions, not implemented or verified features.
+Free-text recognition is bounded by supported topics and patterns. Public speeches do not establish private personality. Historical claims must link to curated sources. Automated tests cover engine behaviour, context isolation, fallback and API integration. The developer confirmed 660 passing tests after correcting a changed gaming preference expectation. This does not independently verify every historical claim or establish production security.
 
-AI assistance supported design drafting; the design is based on the agreed project scope. Core conversational functionality is to be implemented by the project team.
+AI assistance supported design drafting; the design is based on the agreed project scope. AI assistance also contributed implementation and tests; the team remains responsible for reviewing and understanding the code.
+## Stage 8 refinements
+
+Historical records include first-person adaptations; the response builder retains source IDs and selects depth according to intent, relevance and requested detail. The preference engine recognises complete approved everyday subjects from JSON and uses fictional dialogue without inventing historical facts or political positions. Suggestions distinguish historical and everyday context. The API restricts browser CORS origins, limits payloads and sessions, returns generic errors and sets no-store and nosniff headers. The client uses a 15-second request timeout and retry handling. CORS is not authentication; abandoned sessions and duplicate server processing on retry remain limitations.

@@ -65,32 +65,33 @@
         ]
     },
     "unfamiliarFactual": [
-        "Well, that's an interesting question. I don't have enough reliable information to give you an accurate answer, and I wouldn't want to mislead you. What interests you most about it?",
-        "That's a subject beyond the information available to me. Rather than speculate, I'd be interested to hear what you're trying to understand.",
-        "I don't have enough information to answer that with confidence. But curiosity is a good place to start. What led you to that question?"
+        "I don't have enough reliable information on that subject to give you an accurate answer. I'd rather acknowledge that than give you the wrong information.",
+        "That's outside the information available to me, but I'd be interested to hear what you're trying to understand.",
+        "I can't answer that with confidence. Is there a particular part of the subject you're curious about?"
     ],
     "fallback": [
-        "You know, I'd be interested to hear a little more about that. What's on your mind?",
-        "That's interesting. Tell me a little more about what you're thinking.",
-        "Well, let's explore that a little further. What would you like to discuss?",
-        "Every conversation starts somewhere. Tell me more about what interests you."
+        "Tell me a little more about that. I'd like to understand what you mean.",
+        "I'm interested in hearing your perspective on that.",
+        "What got you thinking about that?",
+        "Could you tell me a little more about what you have in mind?",
+        "I'd like to hear more about where you're coming from."
     ],
     "historicalFollowUps": {
         "default": [
-            "Would you like to explore that in more detail?",
-            "Is there a particular aspect you'd like to discuss further?",
-            "Would you like to hear more about the historical context?"
+            "Is there a particular part of that story you'd like to explore?",
+            "We can look at the broader historical context if you'd like.",
+            "What interests you most about that period?"
         ],
         "achievements": [
             "Would you like to explore the impact of those achievements?",
-            "Would you like to discuss another achievement?"
+            "We can also discuss what remained unfinished."
         ],
         "challenges": [
-            "Would you like to understand more about those challenges?",
-            "Would you like to explore how those difficulties were addressed?"
+            "Would you like to understand how those challenges were addressed?",
+            "We can also look at the circumstances behind those difficulties."
         ],
         "explanation": [
-            "Would you like me to explain any particular part in more detail?",
+            "Is there a particular part you'd like me to explain further?",
             "Would you like to explore the background behind that?"
         ]
     }

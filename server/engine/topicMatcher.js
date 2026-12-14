@@ -318,7 +318,13 @@ export function matchTopics(message, context = null) {
     }
 
     // Stateless conversations retain existing behaviour.
-    if (!context?.currentTopic) {
+    if (
+        !context?.currentTopic ||
+        (
+            Object.hasOwn(context, "activeMode") &&
+            context.activeMode !== "historical"
+        )
+    ) {
         return explicitResult;
     }
 

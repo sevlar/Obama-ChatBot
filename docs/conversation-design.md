@@ -1,6 +1,6 @@
 # Conversational engine design
 
-Design agreed 13 December 2026. This document describes planned behaviour, not implemented or tested functionality.
+Design agreed 13 December 2026. Updated at Stage 8 to describe implemented behaviour and remaining limitations.
 
 ## Objectives
 
@@ -30,9 +30,9 @@ Normalise case, whitespace, punctuation and common contractions while preserving
 
 ## Topic matching
 
-Initial proposed weights: exact phrase +5, alias +4, primary keyword +3, related keyword +1, relevant context +2. Count distinct matches and avoid double-counting overlapping phrases. Explicit new topics override inherited context. Ties can prompt natural clarification. Scores are relevance heuristics, not probabilities.
+Implemented weights: exact phrase +5, alias +4, primary keyword +3, related keyword +1, relevant context +2. Count distinct matches and avoid double-counting overlapping phrases. Explicit new topics override inherited context. Ties can prompt natural clarification. Scores are relevance heuristics, not probabilities.
 
-| Score | Initial response strategy |
+| Score | Response strategy |
 |---|---|
 | 0 | General conversational response |
 | 1–2 | General response with relevant thematic connections |
@@ -40,19 +40,19 @@ Initial proposed weights: exact phrase +5, alias +4, primary keyword +3, related
 | 6–9 | Consider detailed historical content |
 | 10+ | Consider broader historical context and related records |
 
-These bands are provisional. No score rejects valid input. A short exact question may warrant a detailed answer even with a low score; a greeting with a high score may need only a short reply. Depth depends on intent, requested detail and available evidence. Never retrieve unrelated facts merely to satisfy a score band.
+These bands are heuristics. No score rejects valid input. A short exact question may warrant a detailed answer even with a low score; a greeting with a high score may need only a short reply. Depth depends on intent, requested detail and available evidence. Never retrieve unrelated facts merely to satisfy a score band.
 
 ## Knowledge and personality
 
-Historical records contain an ID, topic, subtopic, factual content, applicable intents, keywords, related records and source IDs. The knowledge retriever selects relevant approved records; the response builder attaches their sources. Missing evidence must not be replaced with invented facts, private thoughts, personal preferences or quotations.
+Historical records contain an ID, topic, subtopic, factual content, applicable intents, keywords, related records and source IDs. The knowledge retriever selects relevant approved records; the response builder attaches their sources. Historical facts have first-person adaptations that retain the original source references. Missing historical evidence must not be replaced with invented facts, private experiences, political positions or quotations. Approved everyday preferences may be fictional within the disclosed simulation.
 
 General conversation patterns cover greetings, education, work, hobbies, food, encouragement, humour and everyday discussion. General replies need not cite sources unless they introduce historical claims. For an unfamiliar factual question, acknowledge the knowledge limitation naturally and continue with a useful question or related discussion. The rule-based system cannot answer arbitrary factual questions accurately.
 
-The personality engine selects applicable researched communication patterns: inclusive language, realistic optimism, balanced reasoning, reflection, structured explanation, occasional parallelism, empathy and constructive encouragement. Adapt the research rules into runtime conditions and templates. Do not apply every rule at once or alter verified facts. Use recent response IDs to reduce repetition. Simulated wording is not an authentic quotation.
+The personality engine selects applicable researched communication patterns: inclusive language, realistic optimism, balanced reasoning, reflection, structured explanation, occasional parallelism, empathy and constructive encouragement. Adapt the research rules into runtime conditions and templates. Do not apply every rule at once or alter verified facts. Use the previous opening and general response to reduce repetition. Simulated wording is not an authentic quotation.
 
 ## Context and branching
 
-Maintain temporary session ID, active topic, subtopic, previous intent, conversation stage, recent response IDs and last activity. Explicit topic changes override prior context. Ambiguous follow-ups inherit context only when relevant; clarification preserves useful state. Restart clears session state and visible history. Sessions are not persistent.
+Maintain temporary session ID, current and previous historical topics, active mode, general topic and pattern, last general response, last intent, historical record IDs, last opening, recent exchanges and last activity. Explicit topic changes override prior context. Ambiguous follow-ups inherit context only when relevant; clarification preserves useful state. Restart clears session state and visible history. Sessions are not persistent.
 
 ```mermaid
 flowchart TD
@@ -93,9 +93,9 @@ FUNCTION generateResponse(message, sessionId):
 END FUNCTION
 ```
 
-## Requirements and planned verification
+## Requirements and verification approach
 
-| Requirement | Planned implementation / verification |
+| Requirement | Implementation / verification |
 |---|---|
 | FR-01, FR-02 | Free text and intent classification; test paraphrases and unknown input. |
 | FR-03, FR-12 | Historical retrieval and citations; verify facts against approved records. |
@@ -105,4 +105,7 @@ END FUNCTION
 | FR-08, FR-09 | Restart and temporary history; verify session isolation and reset. |
 | FR-10 | Visible simulation disclosure. |
 
-Runtime general conversation patterns will reside in `server/data/generalConversation.json`. Existing research remains separate from runtime data. Scoring, vocabulary and templates will be refined through testing; no test results are claimed here.
+Runtime general conversation patterns reside in `server/data/generalConversation.json`. Existing research remains separate from runtime data. Scoring, vocabulary and templates were refined through testing. See testing strategy for reported results.
+## Simulated preferences
+
+`preferenceEngine.js` recognises complete approved subjects in questions such as “Do you like Snickers?” and “Are you a fan of …?”. Approved subjects are defined in `generalConversation.json` using `preferenceSubjects`. The classifier and fallback handler route these to everyday responses. Fictional preferences are not historical evidence and have no citations. Unknown subjects still use ordinary fallback rules; arbitrary opinions and all possible favourite questions are not supported. Historical and identity handling remain separate. Suggestions use the active conversation mode and deprioritise explored branches.

@@ -400,3 +400,49 @@ test("API rejects oversized request bodies", async () => {
     assert.equal(result.status, 413);
     assert.equal(result.data.error.code, "REQUEST_TOO_LARGE");
 });
+
+
+test("Unknown API routes return structured errors", async () => {
+    const result = await request("/not-a-route");
+    assert.equal(result.status, 404);
+    assert.equal(result.data.error.code, "NOT_FOUND");
+});
+
+test("API responses are not cached and hide framework header", async () => {
+    const response = await fetch(`${baseUrl}/health`);
+    assert.equal(response.headers.get("cache-control"), "no-store");
+    assert.equal(response.headers.get("x-powered-by"), null);
+    assert.equal(response.headers.get("x-content-type-options"), "nosniff");
+    await response.json();
+});
+
+test("Unapproved browser origins receive no CORS permission", async () => {
+    const response = await fetch(`${baseUrl}/health`, { headers: { Origin: "https://unapproved.example" } });
+    assert.equal(response.headers.get("access-control-allow-origin"), null);
+    await response.json();
+});
+
+test("Session capacity is bounded", async () => {
+    const { createSession, deleteSession, MAX_SESSIONS, getSessionCount } = await import("../engine/contextManager.js");
+    const created = [];
+    try {
+        while (getSessionCount() < MAX_SESSIONS) {
+            const id = createSession();
+            assert.ok(id);
+            created.push(id);
+        }
+        const result = await request("/session", "POST");
+        assert.equal(result.status, 503);
+        assert.equal(result.data.error.code, "SESSION_CAPACITY");
+    } finally {
+        created.forEach(deleteSession);
+    }
+});
+
+test("Farewell clears active everyday memory", async () => {
+    const { getContext } = await import("../engine/contextManager.js");
+    const id = await createTestSession();
+    await sendMessage(id, "Do you like pizza?");
+    await sendMessage(id, "Goodbye");
+    assert.equal(getContext(id).activeMode, null);
+});

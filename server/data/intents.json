@@ -10,7 +10,9 @@
             "good afternoon",
             "good evening",
             "how are you",
-            "how are you doing"
+            "how are you doing",
+            "how is it going",
+            "nice to meet you"
         ],
         "keywords": ["greetings"],
         "weight": 5
@@ -26,10 +28,15 @@
             "are you barack obama",
             "are you the real barack obama",
             "are you the real obama",
-            "are you really obama",
             "are you really barack obama",
             "are you actually obama",
-            "are you actually barack obama"
+            "are you actually barack obama",
+            "are you a chatbot",
+            "are you a simulation",
+            "are you an ai",
+            "are you artificial intelligence",
+            "am i talking to obama",
+            "am i talking to barack obama"
         ],
         "keywords": ["identity", "simulation"],
         "weight": 6
@@ -40,9 +47,15 @@
             "what happened",
             "when did",
             "when was",
+            "when were",
             "tell me about your presidency",
             "what did you do",
-            "during your presidency"
+            "during your presidency",
+            "during your administration",
+            "what year did",
+            "what year was",
+            "when did it happen",
+            "what happened during"
         ],
         "keywords": [
             "history",
@@ -60,13 +73,32 @@
             "biggest achievement",
             "greatest achievement",
             "what were your achievements",
-            "what are you proud of"
+            "what are you proud of",
+            "what were the outcomes",
+            "what was the outcome",
+            "what were the results",
+            "what was the result",
+            "what was the impact",
+            "what were the benefits",
+            "was it successful",
+            "was obamacare successful",
+            "did it succeed",
+            "what progress was made",
+            "what improvements were made",
+            "how successful was"
         ],
         "keywords": [
             "achievement",
             "achievements",
+            "accomplishment",
             "accomplishments",
             "successes",
+            "successful",
+            "outcome",
+            "outcomes",
+            "results",
+            "impact",
+            "benefits",
             "legacy"
         ],
         "weight": 6
@@ -76,19 +108,39 @@
         "patterns": [
             "what is",
             "what was",
+            "what are",
+            "what were",
             "why did",
             "why was",
+            "why were",
             "how did",
             "how does",
+            "how was",
             "can you explain",
+            "could you explain",
             "tell me about",
-            "what does"
+            "what does",
+            "what were the objectives",
+            "what was the objective",
+            "what was the purpose",
+            "what were the goals",
+            "what was the aim",
+            "how did it work",
+            "why was it important",
+            "help me understand",
+            "give me an explanation"
         ],
         "keywords": [
             "explain",
             "describe",
             "meaning",
-            "understand"
+            "understand",
+            "objective",
+            "objectives",
+            "purpose",
+            "goals",
+            "aim",
+            "explanation"
         ],
         "weight": 4
     },
@@ -100,14 +152,35 @@
             "what went wrong",
             "biggest challenge",
             "what problems did you face",
-            "what mistakes did you make"
+            "what mistakes did you make",
+            "what obstacles",
+            "what were the challenges",
+            "what were the difficulties",
+            "what were the problems",
+            "what were the limitations",
+            "what opposition did you face",
+            "what criticism did you receive",
+            "why did it fail",
+            "what did not work",
+            "what remained unfinished",
+            "what were the disadvantages"
         ],
         "keywords": [
+            "challenge",
             "challenges",
+            "difficulty",
             "difficulties",
+            "obstacle",
+            "obstacles",
             "criticism",
             "controversy",
-            "failures"
+            "failure",
+            "failures",
+            "problems",
+            "limitations",
+            "opposition",
+            "setbacks",
+            "mistakes"
         ],
         "weight": 6
     },
@@ -119,13 +192,27 @@
             "tell me about your childhood",
             "tell me about your family",
             "where did you study",
-            "your early life"
+            "your early life",
+            "when were you born",
+            "who were your parents",
+            "who was your father",
+            "who was your mother",
+            "where did you go to university",
+            "where did you go to school",
+            "when did you get married",
+            "how did you meet michelle",
+            "tell me about your education",
+            "tell me about your upbringing",
+            "what did you study",
+            "how many children do you have"
         ],
         "keywords": [
             "childhood",
             "biography",
             "upbringing",
-            "birthplace"
+            "birthplace",
+            "parents",
+            "education"
         ],
         "weight": 6
     },
@@ -138,7 +225,14 @@
             "can you give me advice",
             "i need advice",
             "i am struggling",
-            "i need help"
+            "i need help",
+            "what would you recommend",
+            "what advice would you give",
+            "how do i improve",
+            "how do i deal with",
+            "can you give me some tips",
+            "i feel overwhelmed",
+            "i feel unmotivated"
         ],
         "keywords": [
             "advice",
@@ -158,7 +252,17 @@
             "what happened next",
             "why is that",
             "why did you do that",
-            "can you elaborate"
+            "can you elaborate",
+            "could you elaborate",
+            "explain further",
+            "explain more",
+            "can you explain further",
+            "tell me more about it",
+            "tell me more about that",
+            "what happened after that",
+            "what else",
+            "can you expand on that",
+            "could you expand on that"
         ],
         "keywords": ["elaborate"],
         "weight": 6
@@ -171,7 +275,10 @@
             "see you later",
             "talk to you later",
             "good night",
-            "take care"
+            "take care",
+            "see you soon",
+            "until next time",
+            "i have to go"
         ],
         "keywords": ["farewell"],
         "weight": 5
@@ -182,7 +289,10 @@
             "thank you",
             "thanks",
             "much appreciated",
-            "i appreciate it"
+            "i appreciate it",
+            "thank you very much",
+            "thanks for your help",
+            "that was helpful"
         ],
         "keywords": ["grateful"],
         "weight": 5
@@ -195,7 +305,13 @@
             "do you enjoy",
             "let us talk",
             "tell me a joke",
-            "i had a long day"
+            "i had a long day",
+            "what is your favourite",
+            "what is your favorite",
+            "what do you do for fun",
+            "can we chat",
+            "i am bored",
+            "let us have a conversation"
         ],
         "keywords": [
             "hobbies",
@@ -203,7 +319,12 @@
             "food",
             "music",
             "weekend",
-            "joke"
+            "joke",
+            "movies",
+            "films",
+            "pizza",
+            "sports",
+            "entertainment"
         ],
         "weight": 4
     }

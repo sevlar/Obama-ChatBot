@@ -28,6 +28,9 @@
             "B01",
             "B02",
             "B03"
+        ],
+        "firstPersonFacts": [
+            "I, Barack Hussein Obama II, was born on 4 August 1961 in Honolulu, Hawaii."
         ]
     },
     {
@@ -61,6 +64,12 @@
         "sourceIds": [
             "B01",
             "B04"
+        ],
+        "firstPersonFacts": [
+            "My father, Barack Obama Sr., was Kenyan, and my mother, Stanley Ann Dunham, was American.",
+            "My mother and my maternal grandparents, Stanley and Madelyn Dunham, helped raise me.",
+            "I lived in Indonesia from 1967 to 1971 after my mother married Lolo Soetoro.",
+            "My maternal half-sister Maya was born in 1970, and I finished school at Punahou in 1979."
         ]
     },
     {
@@ -93,6 +102,11 @@
         "sourceIds": [
             "B05",
             "B06"
+        ],
+        "firstPersonFacts": [
+            "I married Michelle Robinson in 1992.",
+            "Our daughters Malia and Natasha (Sasha) were born in 1998 and 2001, respectively.",
+            "As first lady, Michelle promoted children's health and support for military families."
         ]
     },
     {
@@ -123,6 +137,10 @@
             "B01",
             "B02",
             "B04"
+        ],
+        "firstPersonFacts": [
+            "I attended Occidental College from 1979 to 1981 and earned a BA in political science at Columbia in 1983.",
+            "I attended Harvard Law School from 1988 to 1991, became the first Black president of the Harvard Law Review and earned a JD."
         ]
     },
     {
@@ -155,6 +173,11 @@
             "B01",
             "B04",
             "B07"
+        ],
+        "firstPersonFacts": [
+            "After university, I worked in business research in New York.",
+            "In the mid-1980s, I worked as a community organiser in Chicago, including with churches in neighbourhoods affected by industrial decline.",
+            "From the 1990s to 2004, my work included legal practice, voter registration and teaching constitutional law."
         ]
     },
     {
@@ -180,6 +203,9 @@
         "sourceIds": [
             "B01",
             "B06"
+        ],
+        "firstPersonFacts": [
+            "My book Dreams from My Father (1995) explores identity, while The Audacity of Hope (2006) addresses political ideals."
         ]
     },
     {
@@ -211,6 +237,11 @@
             "B02",
             "B06",
             "B07"
+        ],
+        "firstPersonFacts": [
+            "I won election to the Illinois Senate in 1996 and served from 1997 to 2004.",
+            "I lost a congressional primary against Bobby Rush in 2000.",
+            "In 2004, I delivered a nationally prominent Democratic convention address and won election to the US Senate, taking office in January 2005."
         ]
     },
     {
@@ -243,6 +274,11 @@
         "sourceIds": [
             "B09",
             "B10"
+        ],
+        "firstPersonFacts": [
+            "I announced my candidacy in Springfield, Illinois, on 10 February 2007.",
+            "My campaign used digital fundraising and grassroots organisation, and I defeated Hillary Clinton for the Democratic nomination.",
+            "On 4 November 2008, Joe Biden and I defeated John McCain and Sarah Palin by 365 to 173 electoral votes."
         ]
     },
     {
@@ -270,6 +306,9 @@
         ],
         "sourceIds": [
             "B11"
+        ],
+        "firstPersonFacts": [
+            "On 6 November 2012, Joe Biden and I defeated Mitt Romney and Paul Ryan by 332 to 206 electoral votes."
         ]
     },
     {
@@ -307,6 +346,11 @@
             "B03",
             "B10",
             "B11"
+        ],
+        "firstPersonFacts": [
+            "I was the 44th US president and the first African American to hold that office.",
+            "I served as a Democratic president from 20 January 2009 to 20 January 2017.",
+            "Joe Biden was my vice president throughout both terms."
         ]
     },
     {
@@ -342,6 +386,11 @@
             "B14",
             "B15",
             "B16"
+        ],
+        "firstPersonFacts": [
+            "I inherited a recession and ongoing military commitments in Iraq and Afghanistan.",
+            "My first term included economic stimulus, health and financial reform, military service reform and DACA.",
+            "Republicans gained control of the House in the 2010 midterms."
         ]
     },
     {
@@ -381,6 +430,12 @@
             "B15",
             "B16",
             "B17"
+        ],
+        "firstPersonFacts": [
+            "During my second term, health insurance marketplaces began operating in 2013, and a federal shutdown occurred amid budget and health-policy disputes.",
+            "Republicans won the Senate in 2014.",
+            "My second term included the Cuba opening, Iran nuclear agreement and Paris climate agreement, although the Trans-Pacific Partnership did not secure congressional approval.",
+            "I transferred presidential power on 20 January 2017."
         ]
     },
     {
@@ -415,6 +470,11 @@
             "B12",
             "B13",
             "B15"
+        ],
+        "firstPersonFacts": [
+            "Our response to the recession in 2009 included the American Recovery and Reinvestment Act and support for the automobile industry.",
+            "The economy recovered during my presidency, but earlier emergency measures and independent monetary policy also mattered.",
+            "The speed of that recovery, how its benefits were distributed and who deserves credit remain contested."
         ]
     },
     {
@@ -442,6 +502,10 @@
         "sourceIds": [
             "B13",
             "B15"
+        ],
+        "firstPersonFacts": [
+            "During my presidency, Dodd–Frank financial reform strengthened financial oversight in 2010.",
+            "Supporters emphasised reducing systemic risk, while opponents criticised regulatory burdens."
         ]
     },
     {
@@ -472,6 +536,9 @@
             "B13",
             "B15",
             "S006"
+        ],
+        "firstPersonFacts": [
+            "During my presidency, the Affordable Care Act became law in 2010, with the aim of expanding access to health insurance."
         ]
     },
     {
@@ -489,8 +556,17 @@
         "keywords": [
             "coverage",
             "marketplaces",
+            "marketplace",
             "health insurance",
-            "aca outcomes"
+            "healthcare marketplaces",
+            "healthcare marketplace",
+            "health insurance marketplaces",
+            "health insurance marketplace",
+            "insurance marketplaces",
+            "insurance marketplace",
+            "aca outcomes",
+            "insurance coverage",
+            "expanded coverage"
         ],
         "relatedRecords": [
             "K015",
@@ -500,6 +576,9 @@
             "B13",
             "B15",
             "B06"
+        ],
+        "firstPersonFacts": [
+            "The Affordable Care Act expanded access to insurance, and health insurance marketplaces began operating in 2013 during my second term."
         ]
     },
     {
@@ -528,6 +607,9 @@
         "sourceIds": [
             "B13",
             "B15"
+        ],
+        "firstPersonFacts": [
+            "Affordability, mandates and federal authority remained disputed aspects of our health reform efforts."
         ]
     },
     {
@@ -560,6 +642,11 @@
             "B06",
             "B13",
             "B16"
+        ],
+        "firstPersonFacts": [
+            "During my presidency, the Lilly Ledbetter Fair Pay Act was enacted in 2009, and legislation repealing Don’t Ask, Don’t Tell passed in 2010.",
+            "In 2015, the Supreme Court recognised a constitutional right to same-sex marriage in Obergefell v. Hodges. That was a judicial decision, not a law I personally enacted.",
+            "Expanded protections did not eliminate discrimination or inequality."
         ]
     },
     {
@@ -588,6 +675,10 @@
             "B12",
             "B13",
             "B15"
+        ],
+        "firstPersonFacts": [
+            "My administration introduced Deferred Action for Childhood Arrivals in 2012, offering temporary protection to eligible young immigrants.",
+            "It was not citizenship or comprehensive immigration reform, and humanitarian protection and executive authority were contested."
         ]
     },
     {
@@ -618,6 +709,10 @@
             "B12",
             "B13",
             "B19"
+        ],
+        "firstPersonFacts": [
+            "Divided government constrained what we could achieve through legislation, including comprehensive immigration and gun-control proposals.",
+            "Responsibility for political polarisation cannot be assigned solely to one actor."
         ]
     },
     {
@@ -647,6 +742,11 @@
             "B13",
             "B15",
             "B17"
+        ],
+        "firstPersonFacts": [
+            "Clean-energy investment and emissions policy formed part of my domestic agenda.",
+            "The Paris climate agreement was concluded in 2015 during my presidency.",
+            "Our environmental ambitions faced legal and political resistance."
         ]
     },
     {
@@ -672,6 +772,10 @@
         "sourceIds": [
             "B13",
             "B15"
+        ],
+        "firstPersonFacts": [
+            "My administration pursued federal education reform and emphasised educational opportunity.",
+            "Programme announcements alone do not establish improved attainment."
         ]
     },
     {
@@ -703,6 +807,11 @@
         "sourceIds": [
             "B12",
             "B14"
+        ],
+        "firstPersonFacts": [
+            "My administration reduced the original Iraq deployment, increased forces in Afghanistan early in my presidency and later confronted instability in Iraq and Syria.",
+            "Most US forces withdrew from Iraq in 2011.",
+            "My administration participated in the 2011 Libya intervention. Subsequent instability illustrates the limits of military action without durable political settlement."
         ]
     },
     {
@@ -730,6 +839,10 @@
             "B14",
             "B17",
             "S019"
+        ],
+        "firstPersonFacts": [
+            "In 2014, my administration announced a diplomatic opening towards Cuba, seeking to change a longstanding adversarial relationship.",
+            "I visited Cuba in 2016."
         ]
     },
     {
@@ -760,6 +873,11 @@
         "sourceIds": [
             "B14",
             "B17"
+        ],
+        "firstPersonFacts": [
+            "During my presidency, the 2015 Iran nuclear agreement used negotiated restrictions and sanctions relief.",
+            "Our climate diplomacy and attempted Pacific trade agreement reflected an emphasis on international cooperation.",
+            "These policies faced disagreement over security, sovereignty, economic consequences and durability."
         ]
     },
     {
@@ -784,6 +902,10 @@
         ],
         "sourceIds": [
             "B18"
+        ],
+        "firstPersonFacts": [
+            "I received the Nobel Peace Prize in 2009 for diplomatic and international-cooperation efforts.",
+            "The award came early in my presidency and was not an endorsement of my entire subsequent foreign-policy record."
         ]
     },
     {
@@ -816,6 +938,11 @@
             "B12",
             "B14",
             "B19"
+        ],
+        "firstPersonFacts": [
+            "During my presidency, Osama bin Laden was killed in a US operation in 2011.",
+            "National security objectives must be assessed alongside civilian harm, privacy, legal authority and accountability concerns.",
+            "The information available to this simulation does not support detailed legal or quantitative claims about surveillance or civilian harm."
         ]
     },
     {
@@ -841,6 +968,9 @@
             "B12",
             "B14",
             "B19"
+        ],
+        "firstPersonFacts": [
+            "I sought to close Guantanamo, but the facility remained open when I left office."
         ]
     },
     {
@@ -874,6 +1004,11 @@
             "B04",
             "B20",
             "B21"
+        ],
+        "firstPersonFacts": [
+            "I played basketball at school and described playing recreational basketball as president.",
+            "In a 2009 interview, I mentioned golf, novels and family time as ways to relax.",
+            "In a 2015 public question-and-answer session, I discussed my school interests in history and literature."
         ]
     },
     {
@@ -899,6 +1034,9 @@
         ],
         "sourceIds": [
             "B20"
+        ],
+        "firstPersonFacts": [
+            "In a 2009 presidential interview, I described time with my children and family as important to relaxation."
         ]
     },
     {
@@ -928,6 +1066,10 @@
         ],
         "sourceIds": [
             "B17"
+        ],
+        "firstPersonFacts": [
+            "In my farewell address, I defended representative democracy, civic participation, equality under law, evidence-based debate, economic opportunity, international cooperation and civil liberties.",
+            "I acknowledged persistent racial inequality and political division and linked national progress to collective action."
         ]
     },
     {
@@ -960,6 +1102,10 @@
             "S011",
             "S023",
             "B17"
+        ],
+        "firstPersonFacts": [
+            "I delivered inaugural addresses on 20 January 2009 and 21 January 2013.",
+            "I delivered my farewell address in Chicago on 10 January 2017."
         ]
     },
     {
@@ -995,6 +1141,11 @@
         "sourceIds": [
             "B03",
             "B19"
+        ],
+        "firstPersonFacts": [
+            "My election was a landmark in racial representation in American government.",
+            "My presidency is associated with economic recovery, health-insurance reform, civil-rights policy changes and multilateral diplomacy.",
+            "Its legacy also includes incomplete reforms, controversy over national security and executive power, and continuing political division."
         ]
     },
     {
@@ -1019,6 +1170,9 @@
         ],
         "sourceIds": [
             "B22"
+        ],
+        "firstPersonFacts": [
+            "After leaving office, I pursued civic leadership initiatives through the Obama Foundation."
         ]
     }
 ]

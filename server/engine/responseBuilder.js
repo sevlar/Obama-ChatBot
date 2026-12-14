@@ -7,7 +7,8 @@ import { resolveSources } from "./knowledgeRetriever.js";
 
 import {
     selectVariation,
-    applyPersonality
+    applyPersonality,
+    getFollowUpProbability
 } from "./personalityEngine.js";
 
 const templates = JSON.parse(
@@ -79,9 +80,45 @@ export function determineFactLimit(
     return defaultLimit;
 }
 
+
+/**
+ * Retrieves the authored first-person version of a fact.
+ *
+ * Falls back to the original historical wording when
+ * a valid conversational version is unavailable.
+ */
+export function getConversationalFact(record, index) {
+    const originalFact = record?.facts?.[index];
+
+    if (
+        typeof originalFact !== "string" ||
+        !originalFact.trim()
+    ) {
+        return "";
+    }
+
+    const firstPersonFact =
+        record?.firstPersonFacts?.[index];
+
+    if (
+        typeof firstPersonFact === "string" &&
+        firstPersonFact.trim()
+    ) {
+        return firstPersonFact.trim();
+    }
+
+    return originalFact.trim();
+}
+
+
 /**
  * Collects unique historical facts while retaining
  * their associated record and source references.
+ */
+
+/**
+ * Collects unique historical facts using their authored
+ * conversational wording while preserving source attribution.
  */
 export function collectFacts(records = [], limit = 3) {
     const facts = [];
@@ -92,18 +129,28 @@ export function collectFacts(records = [], limit = 3) {
     }
 
     for (const item of records) {
-        const record = item.record;
+        const record = item?.record;
 
         if (!record || !Array.isArray(record.facts)) {
             continue;
         }
 
-        for (const fact of record.facts) {
-            if (typeof fact !== "string" || !fact.trim()) {
+        for (
+            let index = 0;
+            index < record.facts.length;
+            index++
+        ) {
+            const originalFact = record.facts[index];
+
+            const conversationalFact =
+                getConversationalFact(record, index);
+
+            if (!conversationalFact) {
                 continue;
             }
 
-            const key = fact.trim().toLowerCase();
+            // Deduplicate using the original historical fact.
+            const key = originalFact.trim().toLowerCase();
 
             if (seen.has(key)) {
                 continue;
@@ -112,7 +159,7 @@ export function collectFacts(records = [], limit = 3) {
             seen.add(key);
 
             facts.push({
-                text: fact.trim(),
+                text: conversationalFact,
                 recordId: record.id,
                 sourceIds: [...(record.sourceIds ?? [])]
             });
@@ -125,6 +172,7 @@ export function collectFacts(records = [], limit = 3) {
 
     return facts;
 }
+
 
 /**
  * Formats historical facts into readable text.
@@ -192,7 +240,7 @@ export function getHistoricalFollowUp(
 ) {
     const {
         random = Math.random,
-        probability = 0.35
+        probability = getFollowUpProbability()
     } = options;
 
     if (random() >= probability) {
@@ -259,6 +307,7 @@ export function buildHistoricalResponse(
     const styled = applyPersonality(body, intent, {
         random,
         previousOpening,
+        message,
         allowOpening: template.includes("{opening}"),
         allowClosing: false
     });

@@ -174,8 +174,8 @@ Personality rules and response templates shape historical
 and general conversational responses.
 
 Historical information must remain traceable to reviewed
-research. Personal experiences, opinions and authentic
-quotations must not be invented.
+research. Personal experiences, political opinions and authentic
+quotations must not be invented. Approved everyday preferences are fictional simulation dialogue.
 
 ## Session state
 
@@ -192,6 +192,7 @@ The context manager maintains:
 - Message count
 - Creation timestamp
 - Last activity timestamp
+- Active historical/general mode, general topic, last general pattern and response
 
 Each session retains a maximum of ten recent exchanges.
 
@@ -218,6 +219,9 @@ explicitly deferred until the end of the project tasks.
 | Unknown or deleted session | 404 | SESSION_NOT_FOUND |
 | Malformed JSON | 400 | INVALID_JSON |
 | Oversized request body | 413 | REQUEST_TOO_LARGE |
+| Unsupported media | 415 | UNSUPPORTED_MEDIA |
+| Unknown endpoint | 404 | NOT_FOUND |
+| Session capacity reached | 503 | SESSION_CAPACITY |
 | Unexpected server error | 500 | INTERNAL_SERVER_ERROR |
 
 Error response example:
@@ -271,6 +275,10 @@ new conversation through request identifier checks.
 - Maximum JSON request body: 32 KB.
 - Maximum stored exchanges per session: 10.
 - Maximum suggestions per response: 3.
+- Maximum active sessions: 1,000.
+- Browser CORS allowlist configured through `CORS_ORIGINS` (default localhost and 127.0.0.1 on port 5173).
+- `Cache-Control: no-store`, `X-Content-Type-Options: nosniff`, disabled Express powered-by header.
+- Client request timeout: 15 seconds, including response parsing.
 - Server-generated UUID session identifiers.
 - Structured request validation.
 - Generic public responses for unexpected server errors.
@@ -281,9 +289,9 @@ new conversation through request identifier checks.
 - Automatic session expiry and cleanup.
 - Broader API security protections.
 - Production deployment configuration.
-- Request timeouts.
+- Server-side request timeouts (client timeout is implemented).
 - Server-side duplicate request prevention.
-- Historical response quality and personality refinement.
+- Further historical source verification and conversational coverage.
 
 These considerations remain subject to later project review.
 
@@ -299,3 +307,4 @@ communication pathway.
 
 The conversation engine can be refined without requiring
 changes to the frontend communication architecture.
+CORS does not authenticate callers. Session capacity is not rate limiting. Retry can duplicate backend processing if a response is lost. Abandoned sessions may accumulate until deletion or server restart.

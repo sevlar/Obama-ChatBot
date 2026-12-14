@@ -96,7 +96,8 @@ function constructResponse(
         if (recordLimit > 1) {
             retrieval = retrieveKnowledge(text, {
                 limit: recordLimit,
-                context
+                context,
+                expandRelated: true
             });
         }
 
@@ -171,6 +172,7 @@ export function generateResponse(
     const responseOptions = {
         random,
         includeFollowUp,
+        context,
         previousOpening:
             context?.lastOpening || previousOpening
     };

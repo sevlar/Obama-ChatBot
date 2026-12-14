@@ -2,7 +2,7 @@
 
 ## Status and deadline
 
-Planning baseline: 13 December 2026. Submission deadline: 15 December 2026, midday. This is a proposed schedule, not a record of completed implementation. Prioritise a working end-to-end experience and reserve time for submission evidence.
+Planning baseline: 13 December 2026. Submission deadline: 15 December 2026, midday. The schedule below is the original planning baseline; the status update records progress separately. Prioritise a working end-to-end experience and reserve time for submission evidence.
 
 ## Implementation milestones
 
@@ -60,8 +60,13 @@ Commit boundaries may change to reflect actual work.
 
 ## Design constraints
 
-Use React, Express and structured local data; no external LLM for core conversation. Every valid conversational message receives a response, regardless of historical relevance. Historical depth depends on the question and available verified knowledge. General conversation must not invent personal preferences or experiences. Keep research separate from runtime data. No accounts or permanent conversation history. Optional extensions are outside the agreed scope.
+Use React, Express and structured local data; no external LLM for core conversation. Every valid conversational message receives a response, regardless of historical relevance. Historical depth depends on the question and available verified knowledge. General conversation may express approved fictional everyday preferences, but must not invent historical facts, personal experiences or political positions. Keep research separate from runtime data. No accounts or permanent conversation history. Optional extensions are outside the agreed scope.
 
 ## Submission evidence
 
 Retain genuine test outputs, screenshots, API examples, GitHub history, design rationale and AI-use acknowledgement. Prepare the complete source ZIP, group report PDF (maximum 12 pages excluding references), demonstration MP4 (maximum six minutes), and individual peer evaluation PDF. Keep university-supplied assessment documents outside the repository. Verify submission requirements against the original brief before submitting.
+## Stage 8 status update — 14 December 2026
+
+Stages 1–7: implementation reported complete. Stage 8: conversational refinement, security safeguards and testing completed; documentation and Git merge pending. Actual branch: `feature/conversation-refinement`. The initial preference regression run reported 659 passes and one failure; the gaming pattern expectation was updated from G010 to G040 and the developer confirmed the rerun. Expected final total: 660 passes. Manual checks and frontend checks were reported successful; individual evidence is not independently inspected here.
+
+Stage 9 remains pending: final review, revisit the deferred 30-minute session inactivity timeout, verify dependency audit and submission requirements, collect genuine evidence and prepare submission artifacts.

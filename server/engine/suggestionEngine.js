@@ -25,6 +25,10 @@ const flowsByTopic = new Map(
     ])
 );
 
+const generalFlowsByTopic = new Map(
+    (conversationFlows.generalFlows ?? []).map(flow => [flow.topic, flow.branches])
+);
+
 export const MAX_SUGGESTIONS = 3;
 
 /**
@@ -41,7 +45,7 @@ export function getDefaultSuggestions() {
  */
 export function getTopicSuggestions(topic) {
     return structuredClone(
-        flowsByTopic.get(topic) ?? []
+        (flowsByTopic.get(topic) ?? []).map(({ aliases, ...suggestion }) => suggestion)
     );
 }
 
@@ -54,21 +58,15 @@ export function resolveSuggestionTopic(
 ) {
     const metadata = response?.metadata ?? {};
 
-    // A confirmed historical response takes priority
-    // over the previously remembered topic.
-    if (
-        metadata.mode === "historical" &&
-        flowsByTopic.has(metadata.topic)
-    ) {
-        return metadata.topic;
+    if (metadata.mode === "historical") {
+        return flowsByTopic.has(metadata.topic) ? metadata.topic : null;
     }
 
-    // General conversation can retain the previous
-    // historical subject.
-    if (flowsByTopic.has(context?.currentTopic)) {
-        return context.currentTopic;
+    const social = ["greeting", "gratitude"].includes(metadata.intent);
+    if (social && context?.activeMode === "historical") {
+        return flowsByTopic.has(context.currentTopic) ? context.currentTopic : null;
     }
-
+    return null;
     return null;
 }
 
@@ -138,7 +136,8 @@ export function rankSuggestions(
         seenIds.add(suggestion.id);
         seenMessages.add(message);
 
-        if (exploredMessages.has(message)) {
+        if (exploredMessages.has(message) ||
+            (suggestion.aliases ?? []).some(alias => exploredMessages.has(normaliseText(alias)))) {
             explored.push(suggestion);
         } else {
             unexplored.push(suggestion);
@@ -193,8 +192,16 @@ export function generateSuggestions(
         context
     );
 
-    const topicSuggestions =
-        getTopicSuggestions(topic);
+    const social = ["greeting", "gratitude"].includes(metadata.intent);
+    const generalTopic = metadata.mode === "general" && !social
+        ? metadata.generalTopic
+        : social && context?.activeMode === "general"
+            ? context.currentGeneralTopic
+            : null;
+
+    const topicSuggestions = generalTopic
+        ? structuredClone(generalFlowsByTopic.get(generalTopic) ?? [])
+        : structuredClone(flowsByTopic.get(topic) ?? []);
 
     const suggestions = topicSuggestions.length > 0
         ? topicSuggestions
@@ -204,5 +211,5 @@ export function generateSuggestions(
         suggestions,
         context,
         currentMessage
-    ).slice(0, suggestionLimit);
+    ).slice(0, suggestionLimit).map(({ aliases, ...suggestion }) => suggestion);
 }
