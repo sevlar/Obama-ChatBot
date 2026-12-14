@@ -11,6 +11,13 @@ import {
 export function handleCreateSession(req, res) {
     const sessionId = createSession();
 
+    if (!sessionId) {
+        return res.status(503).json({
+            success: false,
+            error: { code: "SESSION_CAPACITY", message: "The server is at conversation capacity. Please try again later." }
+        });
+    }
+
     return res.status(201).json({
         success: true,
         sessionId

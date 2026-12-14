@@ -1,10 +1,13 @@
+import { findPreferencePattern } from "./preferenceEngine.js";
+import { normaliseText } from "./inputProcessor.js";
 
 import { readFileSync } from "node:fs";
 
 import {
     selectVariation,
     applyPersonality,
-    getIdentityDisclosure
+    getIdentityDisclosure,
+    getFollowUpProbability
 } from "./personalityEngine.js";
 
 import {
@@ -17,6 +20,22 @@ const templates = JSON.parse(
         "utf8"
     )
 );
+const generalConversation = JSON.parse(
+    readFileSync(
+        new URL(
+            "../data/generalConversation.json",
+            import.meta.url
+        ),
+        "utf8"
+    )
+);
+
+const generalPatternsById = new Map(
+    generalConversation.map(pattern => [
+        pattern.id,
+        pattern
+    ])
+);
 
 /**
  * Selects a relevant general conversation pattern.
@@ -24,6 +43,7 @@ const templates = JSON.parse(
  * Keyword evidence is prioritised to prevent unrelated
  * responses being selected solely because of intent.
  */
+
 export function selectGeneralPattern(
     matches = [],
     intent = "unknown"
@@ -32,22 +52,118 @@ export function selectGeneralPattern(
         return null;
     }
 
+    const conversationalIntents = new Set([
+        "advice",
+        "everyday_conversation"
+    ]);
+
     const compatible = matches.filter(item =>
         item.pattern &&
         item.matchedKeywords?.length > 0 &&
         (
             item.pattern.intent === intent ||
             intent === "unknown" ||
-            intent === "everyday_conversation"
+            (
+                conversationalIntents.has(intent) &&
+                conversationalIntents.has(
+                    item.pattern.intent
+                )
+            )
         )
     );
 
-    const ranked = [...compatible].sort(
-        (a, b) => b.score - a.score
+    const ranked = [...compatible].sort((a, b) =>
+        b.score - a.score ||
+        Math.max(
+            0,
+            ...b.matchedKeywords.map(
+                keyword => keyword.length
+            )
+        ) -
+        Math.max(
+            0,
+            ...a.matchedKeywords.map(
+                keyword => keyword.length
+            )
+        )
     );
 
     return ranked[0]?.pattern ?? null;
 }
+
+
+/**
+ * Recognises controlled everyday follow-up requests.
+ */
+export function isGeneralFollowUp(message) {
+    const normalised = normaliseText(message);
+
+    const followUps = [
+        "tell me more",
+        "tell me more about it",
+        "tell me more about that",
+        "explain further",
+        "explain more",
+        "elaborate",
+        "go on",
+        "continue",
+        "what else",
+        "what about that",
+        "can you explain more",
+        "could you elaborate",
+        "give me more advice",
+        "any other advice"
+    ];
+
+    return followUps.includes(normalised);
+}
+
+/**
+ * Retrieves a remembered everyday conversation pattern
+ * when the message explicitly continues that subject.
+ */
+export function getContextualGeneralPattern(
+    message,
+    context,
+    intent = "unknown"
+) {
+    if (
+        context?.activeMode !== "general" ||
+        !context.lastGeneralPatternId
+    ) {
+        return null;
+    }
+
+    const protectedIntents = [
+        "identity",
+        "greeting",
+        "gratitude",
+        "farewell"
+    ];
+
+    if (protectedIntents.includes(intent)) {
+        return null;
+    }
+
+    if (!isGeneralFollowUp(message)) {
+        return null;
+    }
+
+    const pattern = generalPatternsById.get(
+        context.lastGeneralPatternId
+    );
+
+    if (
+        !pattern ||
+        !["advice", "everyday_conversation"]
+            .includes(pattern.intent)
+    ) {
+        return null;
+    }
+
+    return pattern;
+}
+
 
 /**
  * Converts internal topic identifiers into readable labels.
@@ -70,7 +186,7 @@ export function selectGeneralFollowUp(
 ) {
     const {
         random = Math.random,
-        probability = 0.35
+        probability = getFollowUpProbability()
     } = options;
 
     if (!pattern?.followUps?.length) {
@@ -104,15 +220,27 @@ export function buildGeneralResponse(
         return "";
     }
 
+    
     const {
         random = Math.random,
-        includeFollowUp = true
+        includeFollowUp = true,
+        previousResponse = ""
     } = options;
+
+    const excludedResponses = previousResponse
+        ? pattern.responses.filter(candidate =>
+            previousResponse.includes(candidate)
+        )
+        : [];
 
     const response = selectVariation(
         pattern.responses,
-        { random }
+        {
+            random,
+            exclude: excludedResponses
+        }
     );
+
 
     const variations = Object.hasOwn(
         templates.general,
@@ -215,11 +343,13 @@ export function handleFallback(
     const {
         random = Math.random,
         previousOpening = "",
-        includeFollowUp = true
+        includeFollowUp = true,
+        context = null
     } = options;
 
-    const intent =
-        retrieval?.intent?.intent ?? "unknown";
+    const preference = findPreferencePattern(message);
+    const originalIntent = retrieval?.intent?.intent ?? "unknown";
+    const intent = preference && originalIntent !== "identity" ? "everyday_conversation" : originalIntent;
 
     const retrievalMode =
         retrieval?.mode ?? "general";
@@ -227,12 +357,22 @@ export function handleFallback(
     let mode = retrievalMode;
     let response = "";
     let patternId = null;
+    let generalTopic = null;
+    let generalResponse = "";
 
     // Identity questions must always maintain
     // transparency about the educational simulation.
     if (intent === "identity") {
         response = getIdentityDisclosure();
         mode = "identity";
+    }
+
+    else if (preference) {
+        response = buildGeneralResponse(preference, intent, { random, includeFollowUp: false });
+        patternId = preference.id;
+        generalTopic = preference.topic;
+        generalResponse = response;
+        mode = "general";
     }
 
     else if (retrievalMode === "clarification") {
@@ -247,10 +387,16 @@ export function handleFallback(
     }
 
     else {
-        const pattern = selectGeneralPattern(
-            retrieval?.generalMatches,
-            intent
-        );
+        const pattern =
+            selectGeneralPattern(
+                retrieval?.generalMatches,
+                intent
+            ) ||
+            getContextualGeneralPattern(
+                message,
+                context,
+                intent
+            );
 
         if (pattern) {
             response = buildGeneralResponse(
@@ -258,11 +404,17 @@ export function handleFallback(
                 intent,
                 {
                     random,
-                    includeFollowUp
+                    includeFollowUp,
+                    previousResponse:
+                        context?.lastGeneralPatternId === pattern.id
+                            ? context.lastGeneralResponse
+                            : ""
                 }
             );
 
             patternId = pattern.id;
+            generalTopic = pattern.topic;
+            generalResponse = response;
             mode = "general";
         }
     }
@@ -279,6 +431,7 @@ export function handleFallback(
         {
             random,
             previousOpening,
+            message,
             allowOpening: mode === "general",
             allowClosing: false
         }
@@ -297,7 +450,9 @@ export function handleFallback(
             opening: styled.opening,
             factCount: 0,
             recordIds: [],
-            patternId
+            patternId,
+            generalTopic,
+            generalResponse
         }
     };
 }

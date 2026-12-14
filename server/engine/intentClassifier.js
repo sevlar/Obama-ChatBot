@@ -1,3 +1,4 @@
+import { findPreferencePattern } from "./preferenceEngine.js";
 
 import { readFileSync } from "node:fs";
 
@@ -69,6 +70,82 @@ export function scoreIntent(message, intent) {
     };
 }
 
+
+/**
+ * Resolves conflicts between conversational courtesies
+ * and substantive user requests.
+ *
+ * Preserves the original scoring information.
+ */
+export function resolveIntentConflicts(
+    results = [],
+    message = ""
+) {
+    if (!Array.isArray(results) || results.length === 0) {
+        return [];
+    }
+
+    const ranked = [...results];
+
+    const identity = ranked.find(
+        item =>
+            item.intent === "identity" &&
+            item.matchedPatterns.length > 0
+    );
+
+    // Explicit identity questions must preserve
+    // the educational simulation disclosure.
+    if (identity) {
+        return [
+            identity,
+            ...ranked.filter(item => item !== identity)
+        ];
+    }
+
+    const substantiveIntents = [
+        "historical_question",
+        "achievements",
+        "explanation",
+        "challenges",
+        "biography",
+        "advice",
+        "follow_up",
+        "everyday_conversation"
+    ];
+
+    const substantive = ranked.find(
+        item =>
+            substantiveIntents.includes(item.intent) &&
+            item.matchedPatterns.length > 0
+    );
+
+    const normalised = normaliseText(message);
+
+    const containsRequest =
+        /\b(what|why|when|where|who|how|explain|tell me|can you|could you)\b/
+            .test(normalised);
+
+    // A greeting or expression of gratitude should
+    // not hide an accompanying substantive question.
+    if (
+        substantive &&
+        containsRequest &&
+        ["greeting", "gratitude"].includes(
+            ranked[0].intent
+        )
+    ) {
+        return [
+            substantive,
+            ...ranked.filter(
+                item => item !== substantive
+            )
+        ];
+    }
+
+    return ranked;
+}
+
+
 /**
  * Classifies a user message using weighted intent matching.
  *
@@ -87,8 +164,21 @@ export function classifyIntent(message) {
         .sort((a, b) =>
             b.score - a.score ||
             b.matchedPatterns.length -
-            a.matchedPatterns.length
+            a.matchedPatterns.length ||
+            Math.max(
+                0,
+                ...b.matchedPatterns.map(pattern => pattern.length)
+            ) -
+            Math.max(
+                0,
+                ...a.matchedPatterns.map(pattern => pattern.length)
+            )
         );
+
+    const preference = findPreferencePattern(message);
+    if (preference && !results.some(item => item.intent === "identity" && item.matchedPatterns.length > 0)) {
+        return { intent: "everyday_conversation", score: 6, matchedPatterns: [processed.normalised], matchedKeywords: [], alternatives: results.filter(item => item.intent !== "everyday_conversation") };
+    }
 
     if (results.length === 0) {
         return {
@@ -100,10 +190,15 @@ export function classifyIntent(message) {
         };
     }
 
-    const best = results[0];
+    const ranked = resolveIntentConflicts(
+        results,
+        processed.normalised
+    );
+
+    const best = ranked[0];
 
     return {
         ...best,
-        alternatives: results.slice(1)
+        alternatives: ranked.slice(1)
     };
 }

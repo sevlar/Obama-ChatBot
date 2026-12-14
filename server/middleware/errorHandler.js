@@ -33,7 +33,13 @@ export function errorHandler(err, req, res, next) {
         });
     }
 
-    console.error(err);
+    if (err.status === 415) {
+        return res.status(415).json({
+            success: false,
+            error: { code: "UNSUPPORTED_MEDIA", message: "Unsupported request encoding or charset." }
+        });
+    }
+    console.error("Unexpected API error");
 
     return res.status(500).json({
         success: false,

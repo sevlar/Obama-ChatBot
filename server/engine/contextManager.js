@@ -6,20 +6,30 @@ const sessions = new Map();
 
 // Maximum number of recent conversational exchanges.
 export const MAX_HISTORY_LENGTH = 10;
+export const MAX_SESSIONS = 1000;
 
-/**
- * Creates the initial state of a conversation.
- */
+
 function createInitialContext(sessionId) {
     const now = Date.now();
 
     return {
         sessionId,
+
+        // Historical memory
         currentTopic: null,
         previousTopic: null,
-        lastIntent: null,
         lastRecordIds: [],
+
+        // Everyday conversation memory
+        currentGeneralTopic: null,
+        lastGeneralPatternId: null,
+        lastGeneralResponse: "",
+
+        // Shared conversation state
+        activeMode: null,
+        lastIntent: null,
         lastOpening: "",
+
         history: [],
         messageCount: 0,
         createdAt: now,
@@ -27,10 +37,12 @@ function createInitialContext(sessionId) {
     };
 }
 
+
 /**
  * Creates a new independent conversation session.
  */
 export function createSession() {
+    if (sessions.size >= MAX_SESSIONS) return null;
     const sessionId = randomUUID();
 
     sessions.set(
@@ -86,6 +98,52 @@ export function updateContext(
 
     const metadata = response.metadata ?? {};
 
+
+    const socialIntents = [
+        "greeting",
+        "gratitude"
+    ];
+
+    if (metadata.mode === "historical") {
+        context.activeMode = "historical";
+
+        context.currentGeneralTopic = null;
+        context.lastGeneralPatternId = null;
+        context.lastGeneralResponse = "";
+    }
+
+    else if (
+        metadata.mode === "general" &&
+        !socialIntents.includes(metadata.intent) &&
+        metadata.intent !== "farewell" &&
+        typeof metadata.patternId === "string"
+    ) {
+        context.activeMode = "general";
+
+        context.currentGeneralTopic =
+            metadata.generalTopic ?? null;
+
+        context.lastGeneralPatternId =
+            metadata.patternId;
+
+        context.lastGeneralResponse =
+            metadata.generalResponse ?? response.message;
+    }
+
+    else if (
+        metadata.mode === "fallback" ||
+        metadata.mode === "unfamiliar_factual" ||
+        metadata.mode === "clarification" ||
+        metadata.mode === "identity" ||
+        metadata.intent === "farewell"
+    ) {
+        context.activeMode = null;
+        context.currentGeneralTopic = null;
+        context.lastGeneralPatternId = null;
+        context.lastGeneralResponse = "";
+    }
+
+
     // Only confirmed historical responses change
     // the active historical discussion topic.
     if (
@@ -119,6 +177,8 @@ export function updateContext(
         assistantMessage: response.message.trim(),
         intent: metadata.intent ?? null,
         topic: metadata.topic ?? null,
+        generalTopic: metadata.generalTopic ?? null,
+        patternId: metadata.patternId ?? null,
         mode: metadata.mode ?? null,
         timestamp: Date.now()
     });

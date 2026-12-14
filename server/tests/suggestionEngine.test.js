@@ -138,13 +138,13 @@ test("New historical topics override previous context", () => {
     );
 });
 
-test("General responses can inherit historical context", () => {
+test("Substantive general responses do not inherit historical context", () => {
     assert.equal(
         resolveSuggestionTopic(
             generalResponse,
-            { currentTopic: "healthcare" }
+            { currentTopic: "healthcare", activeMode: "historical" }
         ),
-        "healthcare"
+        null
     );
 });
 
@@ -320,10 +320,10 @@ test("General responses generate default suggestions", () => {
     );
 });
 
-test("General responses retain relevant topic suggestions", () => {
+test("Social acknowledgements retain relevant topic suggestions", () => {
     const suggestions = generateSuggestions(
-        generalResponse,
-        { currentTopic: "healthcare" }
+        { metadata: { mode: "general", intent: "gratitude" } },
+        { currentTopic: "healthcare", activeMode: "historical" }
     );
 
     assert.deepEqual(
@@ -424,4 +424,40 @@ test("Suggestion generation does not modify context", () => {
     );
 
     assert.deepEqual(context, original);
+});
+
+
+test("Pizza suggestions override stale historical context", () => {
+    const result = generateSuggestions({metadata: {mode: "general", intent: "everyday_conversation", generalTopic: "pizza"}}, {activeMode: "historical", currentTopic: "healthcare"});
+    assert.ok(result.length > 0);
+    assert.ok(result.every(item => item.id.startsWith("general_pizza_")));
+});
+
+test("Everyday gratitude preserves active everyday suggestions", () => {
+    const result = generateSuggestions({metadata: {mode: "general", intent: "gratitude"}}, {activeMode: "general", currentGeneralTopic: "music", currentTopic: "healthcare"});
+    assert.ok(result.length > 0);
+    assert.ok(result.every(item => item.id.startsWith("general_music_")));
+});
+
+test("Fallback does not inherit stale historical suggestions", () => {
+    assert.deepEqual(generateSuggestions({metadata: {mode: "fallback", intent: "unknown"}}, {activeMode: "historical", currentTopic: "healthcare"}), getDefaultSuggestions());
+});
+
+test("Historical questions override everyday suggestions", () => {
+    assert.ok(generateSuggestions(healthcareResponse, {activeMode: "general", currentGeneralTopic: "pizza"}).every(item => item.id.startsWith("healthcare_")));
+});
+
+test("Known paraphrases lower explored branch priority", () => {
+    const result = generateSuggestions(healthcareResponse, null, {currentMessage: "What was the purpose of Obamacare?"});
+    assert.equal(result.at(-1).id, "healthcare_objectives");
+});
+
+test("Internal paraphrases are not exposed in suggestions", () => {
+    assert.ok(generateSuggestions(healthcareResponse).every(item => !Object.hasOwn(item, "aliases")));
+});
+
+test("Education suggestions are distinct from historical education", () => {
+    const result = generateSuggestions({metadata: {mode: "general", intent: "advice", generalTopic: "education"}});
+    assert.equal(result.length, 3);
+    assert.ok(result.every(item => item.id.startsWith("general_education_")));
 });

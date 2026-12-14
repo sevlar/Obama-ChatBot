@@ -1,6 +1,6 @@
-# Proposed project file structure
+# Project file structure
 
-This target structure extends the supplied application. Files will be introduced incrementally when their functionality is implemented; existing supporting configuration and lockfiles are retained.
+This implementation-oriented structure lists key modules after Stage 8; it is not an exhaustive filesystem inventory. Supporting configuration and lockfiles are retained.
 
 ```text
 Obama-ChatBot/
@@ -26,6 +26,8 @@ Obama-ChatBot/
 ├── server/
 │   ├── routes/chatRoutes.js
 │   ├── controllers/chatController.js
+│   ├── controllers/sessionController.js
+│   ├── app.js
 │   ├── engine/
 │   │   ├── conversationEngine.js
 │   │   ├── inputProcessor.js
@@ -35,7 +37,9 @@ Obama-ChatBot/
 │   │   ├── knowledgeRetriever.js
 │   │   ├── personalityEngine.js
 │   │   ├── responseBuilder.js
-│   │   └── fallbackHandler.js
+│   │   ├── fallbackHandler.js
+│   │   ├── preferenceEngine.js
+│   │   └── suggestionEngine.js
 │   ├── data/
 │   │   ├── generalConversation.json
 │   │   ├── knowledge.json
@@ -52,7 +56,10 @@ Obama-ChatBot/
 │   │   ├── conversationEngine.test.js
 │   │   ├── intentClassifier.test.js
 │   │   ├── contextManager.test.js
-│   │   └── chatApi.test.js
+│   │   ├── api.test.js
+│   │   ├── fallbackHandler.test.js
+│   │   ├── suggestionEngine.test.js
+│   │   └── other engine tests
 │   ├── server.js
 │   └── package.json
 ├── research/ (existing seven research files)
@@ -62,7 +69,8 @@ Obama-ChatBot/
 │   ├── conversation-design.md
 │   ├── interface-design.md
 │   ├── api-design.md
-│   └── testing-strategy.md
+│   ├── testing-strategy.md
+│   └── development-roadmap.md
 ├── .gitignore
 └── README.md
 ```
@@ -88,7 +96,11 @@ Obama-ChatBot/
 
 | File | Purpose |
 |---|---|
-| server.js | Express setup and route registration. |
+| server.js | Start the HTTP listener. |
+| app.js | Configure Express, middleware and routes. |
+| sessionController.js | Create and delete sessions. |
+| preferenceEngine.js | Recognise approved fictional everyday preferences. |
+| suggestionEngine.js | Rank relevant follow-up suggestions. |
 | chatRoutes.js | Conversational endpoints. |
 | chatController.js | Request coordination and response formatting. |
 | conversationEngine.js | Orchestrate processing modules. |
@@ -130,6 +142,7 @@ flowchart TD
     M --> D[Runtime data]
 ```
 
-Unit tests will cover engine behaviour, intent classification and context management. API integration tests will verify request validation and response handling. Additional tests will be introduced as needed. Module boundaries may be consolidated if implementation demonstrates unnecessary complexity.
+Node.js tests cover engine behaviour and API integration using HTTP fetch. The developer confirmed 660 passing tests after the final preference refinement.
 
 The docs directory records project design; university assessment documents and the separate development log remain outside the repository. No empty application modules are required for this design milestone.
+

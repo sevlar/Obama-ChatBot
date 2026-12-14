@@ -220,7 +220,10 @@ test("Default responses continue the conversation", () => {
     });
 
     assert.ok(result.length > 0);
-    assert.ok(result.includes("?"));
+    assert.match(
+        result,
+        /tell me|hear|perspective|thinking|understand|what you/i
+    );
 });
 
 test("Handles greetings using general conversation", () => {
@@ -359,3 +362,177 @@ test("Empty input does not cause a fallback exception", () => {
 
     assert.ok(result.message.length > 0);
 });
+
+
+/* Stage 8 — Everyday conversation expansion */
+
+const everydayExamples = [
+    ["Do you like pizza?", "G024"],
+    ["What music do you listen to?", "G025"],
+    ["What is your favourite movie?", "G026"],
+    ["Do you enjoy basketball?", "G027"],
+    ["What do you think about travel?", "G028"],
+    ["How do I make new friends?", "G029"],
+    ["I am bored", "G030"],
+    ["How can I stop procrastinating?", "G031"],
+    ["How can I build better habits?", "G032"],
+    ["What do you think about AI?", "G033"],
+    ["I feel overwhelmed", "G034"],
+    ["Do you enjoy reading?", "G035"],
+    ["Tell me a joke", "G013"],
+    ["How are you?", "G002"],
+    ["How can I become more confident?", "G009"],
+    ["How can I prepare for an interview?", "G006"],
+    ["What do you think about video games?", "G040"],
+    ["How can I improve my grades?", "G004"],
+    ["I had a long day", "G016"]
+];
+
+for (const [message, expectedId] of everydayExamples) {
+    test(`Expanded conversation: ${message}`, () => {
+        const result = handleFallback(
+            message,
+            retrieveKnowledge(message),
+            {
+                random: alwaysFirst,
+                includeFollowUp: false
+            }
+        );
+
+        assert.equal(result.metadata.mode, "general");
+
+        assert.equal(
+            result.metadata.patternId,
+            expectedId
+        );
+
+        assert.ok(result.message.trim().length > 0);
+        assert.deepEqual(result.sources, []);
+        assert.equal(result.metadata.factCount, 0);
+    });
+}
+
+test("Advice can use relevant everyday patterns", () => {
+    const matches = [
+        {
+            pattern: {
+                id: "TEST002",
+                intent: "everyday_conversation"
+            },
+            score: 3,
+            matchedKeywords: ["travel"]
+        }
+    ];
+
+    assert.equal(
+        selectGeneralPattern(matches, "advice").id,
+        "TEST002"
+    );
+});
+
+test("Specific keywords resolve equal pattern scores", () => {
+    const matches = [
+        {
+            pattern: {
+                id: "GENERIC",
+                intent: "everyday_conversation"
+            },
+            score: 5,
+            matchedKeywords: ["food"]
+        },
+        {
+            pattern: {
+                id: "SPECIFIC",
+                intent: "everyday_conversation"
+            },
+            score: 5,
+            matchedKeywords: ["pizza toppings"]
+        }
+    ];
+
+    assert.equal(
+        selectGeneralPattern(
+            matches,
+            "everyday_conversation"
+        ).id,
+        "SPECIFIC"
+    );
+});
+
+test("Everyday conversation does not select farewells", () => {
+    const matches = [
+        {
+            pattern: {
+                id: "FAREWELL",
+                intent: "farewell"
+            },
+            score: 5,
+            matchedKeywords: ["goodbye"]
+        }
+    ];
+
+    assert.equal(
+        selectGeneralPattern(
+            matches,
+            "everyday_conversation"
+        ),
+        null
+    );
+});
+
+test("Expanded conversation preserves response variation", () => {
+    const message = "Do you like pizza?";
+    const retrieval = retrieveKnowledge(message);
+
+    const first = handleFallback(
+        message,
+        retrieval,
+        {
+            random: alwaysFirst,
+            includeFollowUp: false
+        }
+    );
+
+    const second = handleFallback(
+        message,
+        retrieval,
+        {
+            random: highRandom,
+            includeFollowUp: false
+        }
+    );
+
+    assert.equal(first.metadata.patternId, "G024");
+    assert.equal(second.metadata.patternId, "G024");
+    assert.notEqual(first.message, second.message);
+});
+
+test("Unrecognised messages continue receiving responses", () => {
+    const message = "Purple elephants";
+
+    const result = handleFallback(
+        message,
+        retrieveKnowledge(message),
+        { random: alwaysFirst }
+    );
+
+    assert.equal(result.metadata.mode, "fallback");
+    assert.ok(result.message.length > 0);
+});
+
+
+import { findPreferencePattern } from "../engine/preferenceEngine.js";
+
+for (const message of ["Do you like Snickers?", "Are you a fan of chocolate?", "Do you like pineapple on pizza?", "Do you play Minecraft?", "Do you like cats?", "What is your favourite colour?", "Do you like rainy days?", "Do you like me?"]) {
+    test(`Simulated preference: ${message}`, () => {
+        const result = handleFallback(message, retrieveKnowledge(message), { random: alwaysFirst });
+        assert.equal(result.metadata.mode, "general");
+        assert.equal(result.metadata.intent, "everyday_conversation");
+        assert.deepEqual(result.sources, []);
+        assert.doesNotMatch(result.message, /reliable information|outside the information/i);
+        assert.ok(findPreferencePattern(message));
+    });
+}
+for (const message of ["Do you like Obamacare?", "Do you like violence?", "Do you like Snickers and political violence?", "Did you eat Snickers as president?"]) {
+    test(`Preference guard: ${message}`, () => assert.equal(findPreferencePattern(message), null));
+}

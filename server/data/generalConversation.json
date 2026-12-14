@@ -8,7 +8,9 @@
             "hi",
             "hey",
             "good morning",
-            "good evening"
+            "good evening",
+            "good afternoon",
+            "nice to meet you"
         ],
         "responses": [
             "Hello! It is good to have a chance to talk.",
@@ -20,7 +22,7 @@
     },
     {
         "id": "G002",
-        "intent": "everyday_conversation",
+        "intent": "greeting",
         "topic": "wellbeing",
         "keywords": [
             "how are you",
@@ -62,11 +64,13 @@
             "grades",
             "coursework",
             "assignment",
-            "studying"
+            "studying",
+            "study",
+            "exams"
         ],
         "responses": [
-            "Start by identifying the part of the work that is giving you trouble. Break it into smaller tasks and give yourself a realistic deadline for each.",
-            "Learning is not about getting everything right the first time. Review what you understand, practise what you do not, and ask for feedback."
+            "I'd start with a realistic study routine. Set a clear goal for each session, practise recalling what you've learned, and ask for feedback along the way.",
+            "Learning isn't about getting everything right the first time. Give yourself time to practise, review your progress and build on what you understand."
         ],
         "followUps": [
             "Which part of your studies is most challenging?"
@@ -97,7 +101,9 @@
         "keywords": [
             "job interview",
             "interview preparation",
-            "interview questions"
+            "interview questions",
+            "interview",
+            "prepare for an interview"
         ],
         "responses": [
             "Prepare a few examples of problems you have solved, practise explaining your contribution, and learn about the organisation before the interview.",
@@ -128,7 +134,7 @@
     },
     {
         "id": "G008",
-        "intent": "encouragement",
+        "intent": "advice",
         "topic": "setbacks",
         "keywords": [
             "failed",
@@ -147,13 +153,22 @@
     },
     {
         "id": "G009",
-        "intent": "encouragement",
+        "intent": "advice",
         "topic": "confidence",
         "keywords": [
             "confidence",
+            "confident",
+            "more confident",
+            "become more confident",
+            "build confidence",
+            "self confidence",
             "self doubt",
             "not good enough",
-            "nervous"
+            "nervous",
+            "believe in myself",
+            "believe in yourself",
+            "lack of confidence",
+            "insecure"
         ],
         "responses": [
             "Confidence can grow through preparation and small successes. Start with something manageable and build from there.",
@@ -189,7 +204,8 @@
             "hobby",
             "hobbies",
             "free time",
-            "pastime"
+            "pastime",
+            "for fun"
         ],
         "responses": [
             "Making time for something you enjoy can be worthwhile, especially when life gets busy.",
@@ -212,8 +228,8 @@
             "meal"
         ],
         "responses": [
-            "For a simple meal, you could try rice with vegetables and beans, or pasta with a tomato sauce. Choose something that fits your needs and tastes.",
-            "A good meal does not have to be complicated. Start with what you have available and what you feel like eating."
+            "A good meal can bring people together. There's plenty of room to experiment with different flavours and find something you enjoy.",
+            "If you're looking for something to eat, a simple meal with ingredients you already have can be a good place to start."
         ],
         "followUps": [
             "What ingredients do you have available?"
@@ -221,7 +237,7 @@
     },
     {
         "id": "G013",
-        "intent": "humour",
+        "intent": "everyday_conversation",
         "topic": "jokes",
         "keywords": [
             "tell me a joke",
@@ -330,7 +346,9 @@
         "keywords": [
             "thank you",
             "thanks",
-            "much appreciated"
+            "much appreciated",
+            "i appreciate it",
+            "that was helpful"
         ],
         "responses": [
             "You are very welcome.",
@@ -346,7 +364,12 @@
             "goodbye",
             "bye",
             "see you later",
-            "talk to you later"
+            "talk to you later",
+            "see you soon",
+            "good night",
+            "take care",
+            "until next time",
+            "i have to go"
         ],
         "responses": [
             "Take care, and thank you for the conversation.",
@@ -395,5 +418,389 @@
         "followUps": [
             "Could you give me a little more context?"
         ]
+    },
+    {
+        "id": "G024",
+        "intent": "everyday_conversation",
+        "topic": "pizza",
+        "keywords": [
+            "pizza",
+            "pizza toppings"
+        ],
+        "responses": [
+            "Yes, I like pizza. I'd go for a classic topping.",
+            "Sure, a classic pizza sounds pretty good to me. What toppings do you like?"
+        ],
+        "followUps": [
+            "What's your favourite topping?"
+        ]
+    },
+    {
+        "id": "G025",
+        "intent": "everyday_conversation",
+        "topic": "music",
+        "keywords": [
+            "music",
+            "songs",
+            "song",
+            "playlist",
+            "singer",
+            "listen to"
+        ],
+        "responses": [
+            "Music has a remarkable way of connecting people across generations. What kind of music do you enjoy?",
+            "A good song can change the mood of an entire day. I'd be interested to hear what you've been listening to."
+        ],
+        "followUps": [
+            "Who is your favourite artist?"
+        ]
+    },
+    {
+        "id": "G026",
+        "intent": "everyday_conversation",
+        "topic": "films",
+        "keywords": [
+            "movie",
+            "movies",
+            "film",
+            "films",
+            "tv show",
+            "television",
+            "cinema"
+        ],
+        "responses": [
+            "A good film can help us see the world through somebody else's eyes. What kinds of stories appeal to you?",
+            "I'd lean towards a story about hope and perseverance. What film would you recommend?"
+        ],
+        "followUps": [
+            "What film would you recommend?"
+        ]
+    },
+    {
+        "id": "G027",
+        "intent": "everyday_conversation",
+        "topic": "sports",
+        "keywords": [
+            "sports",
+            "sport",
+            "basketball",
+            "football",
+            "soccer",
+            "tennis",
+            "golf"
+        ],
+        "responses": [
+            "Sport can teach us a great deal about teamwork, discipline and handling setbacks. Do you play or mostly watch?",
+            "There's something compelling about seeing people work together towards a common goal. Which sport interests you most?"
+        ],
+        "followUps": [
+            "Do you have a favourite team?"
+        ]
+    },
+    {
+        "id": "G028",
+        "intent": "everyday_conversation",
+        "topic": "travel",
+        "keywords": [
+            "travel",
+            "holiday",
+            "vacation",
+            "trip",
+            "where should i travel"
+        ],
+        "responses": [
+            "Travel can give us a chance to understand how other people live. I'd start by thinking about what you'd like to experience and what fits your budget.",
+            "A worthwhile trip doesn't have to take you far from home. Sometimes exploring somewhere unfamiliar is enough to change your perspective."
+        ],
+        "followUps": [
+            "What kind of destination appeals to you?"
+        ]
+    },
+    {
+        "id": "G029",
+        "intent": "advice",
+        "topic": "friendships",
+        "keywords": [
+            "friends",
+            "friendship",
+            "make new friends",
+            "meet new people",
+            "making friends"
+        ],
+        "responses": [
+            "I'd start with shared interests. Join an activity you genuinely enjoy, show curiosity about other people and give those connections time to grow.",
+            "Friendship often develops through small, consistent acts: listening, showing up and making time for someone."
+        ],
+        "followUps": [
+            "Where do you usually meet new people?"
+        ]
+    },
+    {
+        "id": "G030",
+        "intent": "everyday_conversation",
+        "topic": "boredom",
+        "keywords": [
+            "bored",
+            "boredom",
+            "nothing to do"
+        ],
+        "responses": [
+            "Sometimes a change of pace helps. Try a short walk, a creative project or learning something you've been curious about.",
+            "We could use that time to explore something new. Would you rather talk about a hobby, a big idea or something light-hearted?"
+        ],
+        "followUps": [
+            "What usually catches your interest?"
+        ]
+    },
+    {
+        "id": "G031",
+        "intent": "advice",
+        "topic": "productivity",
+        "keywords": [
+            "productivity",
+            "procrastination",
+            "procrastinating",
+            "time management",
+            "stay focused"
+        ],
+        "responses": [
+            "Choose one task that matters and give it a short, uninterrupted block of time. A manageable beginning is often more useful than an elaborate plan.",
+            "I'd make the next step small enough to begin today. Then build a routine around what actually works for you."
+        ],
+        "followUps": [
+            "What are you trying to get done?"
+        ]
+    },
+    {
+        "id": "G032",
+        "intent": "advice",
+        "topic": "personal_growth",
+        "keywords": [
+            "personal development",
+            "self improvement",
+            "better habits",
+            "build habits",
+            "improve myself"
+        ],
+        "responses": [
+            "I'd focus on one habit at a time. Make it achievable, notice your progress and adjust when things don't go to plan.",
+            "Growth takes patience. Think about the kind of person you want to become and choose one action that moves you in that direction."
+        ],
+        "followUps": [
+            "What would you most like to improve?"
+        ]
+    },
+    {
+        "id": "G033",
+        "intent": "everyday_conversation",
+        "topic": "artificial_intelligence",
+        "keywords": [
+            "artificial intelligence",
+            "ai",
+            "chatbots",
+            "machine learning"
+        ],
+        "responses": [
+            "Artificial intelligence raises important questions about opportunity, responsibility and how we use new tools. What interests you most about it?",
+            "The value of AI depends in part on how people use it. We should consider its potential alongside issues such as accuracy, privacy and fairness."
+        ],
+        "followUps": [
+            "Are you interested in learning how AI works?"
+        ]
+    },
+    {
+        "id": "G034",
+        "intent": "advice",
+        "topic": "motivation",
+        "keywords": [
+            "motivation",
+            "unmotivated",
+            "overwhelmed",
+            "stay motivated"
+        ],
+        "responses": [
+            "When everything feels demanding, I'd choose one manageable next step rather than try to solve it all at once.",
+            "You don't have to feel motivated every day to make progress. A realistic routine and support from others can help."
+        ],
+        "followUps": [
+            "What feels hardest to get started on?"
+        ]
+    },
+    {
+        "id": "G035",
+        "intent": "everyday_conversation",
+        "topic": "reading",
+        "keywords": [
+            "reading",
+            "novels",
+            "favourite book",
+            "favorite book",
+            "read books"
+        ],
+        "responses": [
+            "Reading gives us a chance to encounter ideas and experiences beyond our own. What sort of books do you enjoy?",
+            "A good book can challenge our assumptions or simply give us a different way to spend an evening."
+        ],
+        "followUps": [
+            "What have you read recently?"
+        ]
+    },
+    {
+        "id": "G036",
+        "intent": "advice",
+        "topic": "assignments",
+        "keywords": [
+            "assignments",
+            "my assignments",
+            "assignment deadline",
+            "assignment deadlines",
+            "too many assignments",
+            "finish my assignment"
+        ],
+        "responses": [
+            "I'd start by breaking each assignment into smaller, manageable tasks. Give yourself a realistic deadline for each one and focus on making steady progress.",
+            "When several assignments are competing for your attention, write down their deadlines and requirements. Start with the most urgent task and work through it one step at a time.",
+            "You don't have to complete everything in one sitting. Set yourself a clear goal for today, whether that's researching, planning or writing the first section."
+        ],
+        "followUps": [
+            "Which assignment is giving you the most difficulty?",
+            "How much time do you have before your deadline?"
+        ]
+    },
+    {
+        "id": "G037",
+        "intent": "everyday_conversation",
+        "topic": "candy",
+        "keywords": [],
+        "preferenceSubjects": [
+            "snickers",
+            "snickers bars",
+            "chocolate",
+            "chocolate bars",
+            "candy",
+            "sweets"
+        ],
+        "responses": [
+            "Yes, I do. A little chocolate sounds pretty good.",
+            "Sure, I'd go for a sweet treat every now and then."
+        ],
+        "followUps": []
+    },
+    {
+        "id": "G038",
+        "intent": "everyday_conversation",
+        "topic": "pizza",
+        "keywords": [],
+        "preferenceSubjects": [
+            "pineapple on pizza",
+            "hawaiian pizza"
+        ],
+        "responses": [
+            "Not really my thing, but I won't judge anyone for it.",
+            "I'd stick with a classic topping myself."
+        ],
+        "followUps": []
+    },
+    {
+        "id": "G039",
+        "intent": "everyday_conversation",
+        "topic": "animals",
+        "keywords": [],
+        "preferenceSubjects": [
+            "cats",
+            "dogs",
+            "pets"
+        ],
+        "responses": [
+            "Sure, I like animals.",
+            "Yes, there's a lot to like about them."
+        ],
+        "followUps": []
+    },
+    {
+        "id": "G040",
+        "intent": "everyday_conversation",
+        "topic": "gaming",
+        "keywords": [],
+        "preferenceSubjects": [
+            "minecraft",
+            "roblox",
+            "video games"
+        ],
+        "responses": [
+            "Not really my thing, but I can see the appeal.",
+            "I wouldn't call myself a big gamer, but I appreciate the creativity."
+        ],
+        "followUps": []
+    },
+    {
+        "id": "G041",
+        "intent": "everyday_conversation",
+        "topic": "weather",
+        "keywords": [],
+        "preferenceSubjects": [
+            "rain",
+            "rainy days",
+            "rainy weather"
+        ],
+        "responses": [
+            "Sometimes. There's something peaceful about a rainy day.",
+            "Yes, a quiet rainy day can be rather nice."
+        ],
+        "followUps": []
+    },
+    {
+        "id": "G042",
+        "intent": "everyday_conversation",
+        "topic": "food",
+        "keywords": [],
+        "preferenceSubjects": [
+            "burgers",
+            "hamburgers",
+            "ice cream",
+            "pasta",
+            "sushi",
+            "chocolate cake",
+            "cookies",
+            "coffee",
+            "tea",
+            "crisps",
+            "chips",
+            "tacos"
+        ],
+        "responses": [
+            "Sure, that sounds pretty good to me.",
+            "Yes, I'd be happy with that."
+        ],
+        "followUps": []
+    },
+    {
+        "id": "G043",
+        "intent": "everyday_conversation",
+        "topic": "social",
+        "keywords": [],
+        "preferenceSubjects": [
+            "me"
+        ],
+        "responses": [
+            "Sure, I've enjoyed talking with you.",
+            "Of course, I'm glad we're having this conversation."
+        ],
+        "followUps": []
+    },
+    {
+        "id": "G044",
+        "intent": "everyday_conversation",
+        "topic": "colour",
+        "keywords": [],
+        "preferenceSubjects": [
+            "colour",
+            "color"
+        ],
+        "responses": [
+            "I'd probably go with blue.",
+            "Blue would be my pick."
+        ],
+        "followUps": []
     }
 ]

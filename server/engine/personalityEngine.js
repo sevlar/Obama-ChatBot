@@ -1,6 +1,11 @@
 
 import { readFileSync } from "node:fs";
 
+import {
+    normaliseText,
+    containsPhrase
+} from "./inputProcessor.js";
+
 const personality = JSON.parse(
     readFileSync(
         new URL("../data/personality.json", import.meta.url),
@@ -15,6 +20,13 @@ const personality = JSON.parse(
  */
 export function getPersonality() {
     return structuredClone(personality);
+}
+
+/**
+ * Returns the configured conversational follow-up probability.
+ */
+export function getFollowUpProbability() {
+    return personality.variation.followUpProbability ?? 0.20;
 }
 
 /**
@@ -67,19 +79,80 @@ export function selectVariation(variations, options = {}) {
     return candidates[index];
 }
 
+
 /**
- * Selects a personality-appropriate opening.
+ * Determines whether a question benefits from a direct
+ * answer rather than a conversational introduction.
+ */
+export function isDirectQuestion(message = "") {
+    if (typeof message !== "string") {
+        return false;
+    }
+
+    const normalised = normaliseText(message);
+
+    if (!normalised) {
+        return false;
+    }
+
+    const directQuestionPatterns = [
+        /^(where|when|who)\b/,
+        /^how (old|many|much|long)\b/,
+        /^what (is|was|are|were)\b/,
+        /^(did|were|was|have|has|do|does|is|are)\b/
+    ];
+
+    const briefRequests = [
+        "briefly",
+        "in short",
+        "quick summary",
+        "short answer",
+        "summarise",
+        "summarize"
+    ];
+
+    return (
+        directQuestionPatterns.some(pattern =>
+            pattern.test(normalised)
+        ) ||
+        briefRequests.some(phrase =>
+            containsPhrase(normalised, phrase)
+        )
+    );
+}
+
+
+
+/**
+ * Selects an appropriate conversational opening.
  *
- * @param {string} intent - Classified intent.
- * @param {object} options - Selection settings.
- * @returns {string} Optional conversational opening.
+ * Direct questions and repeated openings are handled
+ * without unnecessarily modifying the response.
  */
 export function getOpening(intent, options = {}) {
     const {
         random = Math.random,
         previousOpening = "",
-        force = false
+        force = false,
+        message = ""
     } = options;
+
+    if (
+        intent === "identity" ||
+        intent === "greeting" ||
+        intent === "farewell" ||
+        intent === "gratitude"
+    ) {
+        return "";
+    }
+
+    if (
+        !force &&
+        personality.variation.preferDirectAnswers &&
+        isDirectQuestion(message)
+    ) {
+        return "";
+    }
 
     if (
         !force &&
@@ -93,16 +166,20 @@ export function getOpening(intent, options = {}) {
     const openings = personality.tones[tone].openings
         .filter(Boolean);
 
-    const exclude =
+    const available =
         personality.variation.avoidConsecutiveRepetition
-            ? [previousOpening]
-            : [];
+            ? openings.filter(opening =>
+                opening !== previousOpening
+            )
+            : openings;
 
-    return selectVariation(openings, {
-        random,
-        exclude
-    });
+    if (available.length === 0) {
+        return "";
+    }
+
+    return selectVariation(available, { random });
 }
+
 
 /**
  * Selects an optional reflective closing.
@@ -178,7 +255,8 @@ export function applyPersonality(
         allowOpening = true,
         allowClosing = false,
         previousOpening = "",
-        previousClosing = ""
+        previousClosing = "",
+        message = ""
     } = options;
 
     const original = response.trim();
@@ -186,7 +264,8 @@ export function applyPersonality(
     let opening = allowOpening
         ? getOpening(intent, {
             random,
-            previousOpening
+            previousOpening,
+            message
         })
         : "";
 

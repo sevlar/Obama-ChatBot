@@ -535,3 +535,241 @@ test("Clarification does not replace the historical topic", t => {
         "healthcare"
     );
 });
+
+
+/* Stage 8 — Extended contextual memory */
+
+function everydayResponse(
+    topic = "pizza",
+    patternId = "G024"
+) {
+    return {
+        message: "An everyday conversation response.",
+        sources: [],
+        metadata: {
+            mode: "general",
+            intent: "everyday_conversation",
+            generalTopic: topic,
+            patternId,
+            generalResponse: "An everyday conversation response."
+        }
+    };
+}
+
+test("Initialises extended conversational memory", t => {
+    const sessionId = createTestSession(t);
+    const context = getContext(sessionId);
+
+    assert.equal(context.activeMode, null);
+    assert.equal(context.currentGeneralTopic, null);
+    assert.equal(context.lastGeneralPatternId, null);
+    assert.equal(context.lastGeneralResponse, "");
+});
+
+test("Historical responses activate historical memory", t => {
+    const sessionId = createTestSession(t);
+
+    updateContext(
+        sessionId,
+        "What is Obamacare?",
+        historicalResponse()
+    );
+
+    assert.equal(
+        getContext(sessionId).activeMode,
+        "historical"
+    );
+});
+
+test("Stores everyday conversation topics", t => {
+    const sessionId = createTestSession(t);
+
+    updateContext(
+        sessionId,
+        "Do you like pizza?",
+        everydayResponse()
+    );
+
+    const context = getContext(sessionId);
+
+    assert.equal(context.activeMode, "general");
+    assert.equal(context.currentGeneralTopic, "pizza");
+    assert.equal(context.lastGeneralPatternId, "G024");
+});
+
+test("Remembers the previous everyday response", t => {
+    const sessionId = createTestSession(t);
+
+    updateContext(
+        sessionId,
+        "Do you like pizza?",
+        everydayResponse()
+    );
+
+    assert.equal(
+        getContext(sessionId).lastGeneralResponse,
+        "An everyday conversation response."
+    );
+});
+
+test("Everyday conversation deactivates historical memory", t => {
+    const sessionId = createTestSession(t);
+
+    updateContext(
+        sessionId,
+        "What is Obamacare?",
+        historicalResponse()
+    );
+
+    updateContext(
+        sessionId,
+        "Do you like pizza?",
+        everydayResponse()
+    );
+
+    const context = getContext(sessionId);
+
+    assert.equal(context.activeMode, "general");
+    assert.equal(context.currentTopic, "healthcare");
+    assert.equal(context.currentGeneralTopic, "pizza");
+});
+
+test("Social acknowledgements preserve everyday memory", t => {
+    const sessionId = createTestSession(t);
+
+    updateContext(
+        sessionId,
+        "Do you like pizza?",
+        everydayResponse()
+    );
+
+    updateContext(
+        sessionId,
+        "Thank you",
+        generalResponse()
+    );
+
+    const context = getContext(sessionId);
+
+    assert.equal(context.activeMode, "general");
+    assert.equal(context.currentGeneralTopic, "pizza");
+});
+
+test("Historical questions reactivate historical memory", t => {
+    const sessionId = createTestSession(t);
+
+    updateContext(
+        sessionId,
+        "Do you like pizza?",
+        everydayResponse()
+    );
+
+    updateContext(
+        sessionId,
+        "What is Obamacare?",
+        historicalResponse()
+    );
+
+    const context = getContext(sessionId);
+
+    assert.equal(context.activeMode, "historical");
+    assert.equal(context.currentGeneralTopic, null);
+    assert.equal(context.lastGeneralPatternId, null);
+});
+
+test("Everyday topic changes update remembered patterns", t => {
+    const sessionId = createTestSession(t);
+
+    updateContext(
+        sessionId,
+        "Do you like pizza?",
+        everydayResponse()
+    );
+
+    updateContext(
+        sessionId,
+        "What music do you listen to?",
+        everydayResponse("music", "G025")
+    );
+
+    const context = getContext(sessionId);
+
+    assert.equal(context.currentGeneralTopic, "music");
+    assert.equal(context.lastGeneralPatternId, "G025");
+});
+
+test("Everyday memory remains isolated between sessions", t => {
+    const first = createTestSession(t);
+    const second = createTestSession(t);
+
+    updateContext(
+        first,
+        "Do you like pizza?",
+        everydayResponse()
+    );
+
+    assert.equal(
+        getContext(second).currentGeneralTopic,
+        null
+    );
+});
+
+test("Session reset clears extended memory", t => {
+    const sessionId = createTestSession(t);
+
+    updateContext(
+        sessionId,
+        "Do you like pizza?",
+        everydayResponse()
+    );
+
+    const context = resetSession(sessionId);
+
+    assert.equal(context.activeMode, null);
+    assert.equal(context.currentGeneralTopic, null);
+    assert.equal(context.lastGeneralPatternId, null);
+    assert.equal(context.lastGeneralResponse, "");
+});
+
+test("History records everyday conversation metadata", t => {
+    const sessionId = createTestSession(t);
+
+    updateContext(
+        sessionId,
+        "Do you like pizza?",
+        everydayResponse()
+    );
+
+    const exchange = getContext(sessionId).history[0];
+
+    assert.equal(exchange.generalTopic, "pizza");
+    assert.equal(exchange.patternId, "G024");
+});
+
+test("Unknown conversation deactivates previous context", t => {
+    const sessionId = createTestSession(t);
+
+    updateContext(
+        sessionId,
+        "Do you like pizza?",
+        everydayResponse()
+    );
+
+    updateContext(
+        sessionId,
+        "Purple elephants",
+        {
+            message: "Tell me more about that.",
+            sources: [],
+            metadata: {
+                mode: "fallback",
+                intent: "unknown"
+            }
+        }
+    );
+
+    const context = getContext(sessionId);
+
+    assert.equal(context.activeMode, null);
+    assert.equal(context.currentGeneralTopic, null);
+});

@@ -212,6 +212,7 @@ test("Historical citations belong to selected records", () => {
     );
 });
 
+
 test("Historical responses contain factual information", () => {
     const result = generateResponse(
         "What is Obamacare?",
@@ -221,11 +222,25 @@ test("Historical responses contain factual information", () => {
     const record = getRecordById("K015");
 
     assert.ok(
-        record.facts.some(fact =>
+        record.firstPersonFacts.some(fact =>
             result.message.includes(fact)
         )
     );
+
+    assert.equal(result.metadata.mode, "historical");
+
+    assert.ok(
+        result.metadata.recordIds.includes("K015")
+    );
+
+    assert.ok(result.sources.length > 0);
+
+    assert.match(
+        result.message,
+        /Affordable Care Act/i
+    );
 });
+
 
 test("Generates a greeting response", () => {
     const result = generateResponse(

@@ -1,4 +1,3 @@
-
 {
     "flows": [
         {
@@ -145,19 +144,30 @@
                     "id": "healthcare_objectives",
                     "label": "Explore the objectives",
                     "message": "What were the objectives of Obamacare?",
-                    "intent": "explanation"
+                    "intent": "explanation",
+                    "aliases": [
+                        "What was the purpose of Obamacare?",
+                        "What were the goals of Obamacare?"
+                    ]
                 },
                 {
                     "id": "healthcare_outcomes",
                     "label": "Explore the outcomes",
                     "message": "What were the outcomes of Obamacare?",
-                    "intent": "achievements"
+                    "intent": "achievements",
+                    "aliases": [
+                        "What were the benefits of Obamacare?",
+                        "What did Obamacare achieve?"
+                    ]
                 },
                 {
                     "id": "healthcare_challenges",
                     "label": "Discuss the challenges",
                     "message": "What challenges did you face with Obamacare?",
-                    "intent": "challenges"
+                    "intent": "challenges",
+                    "aliases": [
+                        "What difficulties did you face with Obamacare?"
+                    ]
                 }
             ]
         },
@@ -328,6 +338,335 @@
             "label": "Ask for advice",
             "message": "What advice would you give to a university student?",
             "intent": "advice"
+        }
+    ],
+    "generalFlows": [
+        {
+            "topic": "education",
+            "branches": [
+                {
+                    "id": "general_education_1",
+                    "label": "Assignment advice",
+                    "message": "How can I finish my assignments?",
+                    "intent": "advice"
+                },
+                {
+                    "id": "general_education_2",
+                    "label": "Study habits",
+                    "message": "How can I improve my grades?",
+                    "intent": "advice"
+                },
+                {
+                    "id": "general_education_3",
+                    "label": "Time management",
+                    "message": "How can I improve my time management?",
+                    "intent": "advice"
+                }
+            ]
+        },
+        {
+            "topic": "career",
+            "branches": [
+                {
+                    "id": "general_career_1",
+                    "label": "Interviews",
+                    "message": "What advice would you give about job interview?",
+                    "intent": "advice"
+                }
+            ]
+        },
+        {
+            "topic": "interviews",
+            "branches": [
+                {
+                    "id": "general_interviews_1",
+                    "label": "Confidence",
+                    "message": "What advice would you give about confidence?",
+                    "intent": "advice"
+                }
+            ]
+        },
+        {
+            "topic": "work",
+            "branches": [
+                {
+                    "id": "general_work_1",
+                    "label": "Productivity",
+                    "message": "What advice would you give about productivity?",
+                    "intent": "advice"
+                }
+            ]
+        },
+        {
+            "topic": "setbacks",
+            "branches": [
+                {
+                    "id": "general_setbacks_1",
+                    "label": "Confidence",
+                    "message": "What advice would you give about confidence?",
+                    "intent": "advice"
+                }
+            ]
+        },
+        {
+            "topic": "confidence",
+            "branches": [
+                {
+                    "id": "general_confidence_1",
+                    "label": "Personal Growth",
+                    "message": "What advice would you give about personal development?",
+                    "intent": "advice"
+                }
+            ]
+        },
+        {
+            "topic": "gaming",
+            "branches": [
+                {
+                    "id": "general_gaming_1",
+                    "label": "Hobbies",
+                    "message": "What do you think about hobby?",
+                    "intent": "everyday_conversation"
+                }
+            ]
+        },
+        {
+            "topic": "hobbies",
+            "branches": [
+                {
+                    "id": "general_hobbies_1",
+                    "label": "Weekend",
+                    "message": "What do you think about weekend?",
+                    "intent": "everyday_conversation"
+                }
+            ]
+        },
+        {
+            "topic": "food",
+            "branches": [
+                {
+                    "id": "general_food_1",
+                    "label": "Pizza",
+                    "message": "What do you think about pizza?",
+                    "intent": "everyday_conversation"
+                }
+            ]
+        },
+        {
+            "topic": "jokes",
+            "branches": [
+                {
+                    "id": "general_jokes_1",
+                    "label": "Boredom",
+                    "message": "What do you think about bored?",
+                    "intent": "everyday_conversation"
+                }
+            ]
+        },
+        {
+            "topic": "leadership",
+            "branches": [
+                {
+                    "id": "general_leadership_1",
+                    "label": "Decision Making",
+                    "message": "What advice would you give about make a decision?",
+                    "intent": "advice"
+                }
+            ]
+        },
+        {
+            "topic": "decision_making",
+            "branches": [
+                {
+                    "id": "general_decision_making_1",
+                    "label": "Confidence",
+                    "message": "What advice would you give about confidence?",
+                    "intent": "advice"
+                }
+            ]
+        },
+        {
+            "topic": "daily_life",
+            "branches": [
+                {
+                    "id": "general_daily_life_1",
+                    "label": "Weekend",
+                    "message": "What do you think about weekend?",
+                    "intent": "everyday_conversation"
+                }
+            ]
+        },
+        {
+            "topic": "weekend",
+            "branches": [
+                {
+                    "id": "general_weekend_1",
+                    "label": "Hobbies",
+                    "message": "What do you think about hobby?",
+                    "intent": "everyday_conversation"
+                }
+            ]
+        },
+        {
+            "topic": "technology",
+            "branches": [
+                {
+                    "id": "general_technology_1",
+                    "label": "Artificial Intelligence",
+                    "message": "What do you think about artificial intelligence?",
+                    "intent": "everyday_conversation"
+                }
+            ]
+        },
+        {
+            "topic": "pizza",
+            "branches": [
+                {
+                    "id": "general_pizza_1",
+                    "label": "Pizza toppings",
+                    "message": "Tell me about pizza toppings.",
+                    "intent": "everyday_conversation"
+                },
+                {
+                    "id": "general_pizza_2",
+                    "label": "Food ideas",
+                    "message": "What should I eat?",
+                    "intent": "everyday_conversation"
+                }
+            ]
+        },
+        {
+            "topic": "music",
+            "branches": [
+                {
+                    "id": "general_music_1",
+                    "label": "Music and mood",
+                    "message": "What do you think about music?",
+                    "intent": "everyday_conversation"
+                },
+                {
+                    "id": "general_music_2",
+                    "label": "Other hobbies",
+                    "message": "What do you think about hobbies?",
+                    "intent": "everyday_conversation"
+                }
+            ]
+        },
+        {
+            "topic": "films",
+            "branches": [
+                {
+                    "id": "general_films_1",
+                    "label": "Reading",
+                    "message": "What do you think about reading?",
+                    "intent": "everyday_conversation"
+                },
+                {
+                    "id": "general_films_2",
+                    "label": "Music",
+                    "message": "What do you think about music?",
+                    "intent": "everyday_conversation"
+                }
+            ]
+        },
+        {
+            "topic": "sports",
+            "branches": [
+                {
+                    "id": "general_sports_1",
+                    "label": "Hobbies",
+                    "message": "What do you think about hobby?",
+                    "intent": "everyday_conversation"
+                }
+            ]
+        },
+        {
+            "topic": "travel",
+            "branches": [
+                {
+                    "id": "general_travel_1",
+                    "label": "Weekend",
+                    "message": "What do you think about weekend?",
+                    "intent": "everyday_conversation"
+                }
+            ]
+        },
+        {
+            "topic": "friendships",
+            "branches": [
+                {
+                    "id": "general_friendships_1",
+                    "label": "Confidence",
+                    "message": "What advice would you give about confidence?",
+                    "intent": "advice"
+                }
+            ]
+        },
+        {
+            "topic": "boredom",
+            "branches": [
+                {
+                    "id": "general_boredom_1",
+                    "label": "Hobbies",
+                    "message": "What do you think about hobby?",
+                    "intent": "everyday_conversation"
+                }
+            ]
+        },
+        {
+            "topic": "productivity",
+            "branches": [
+                {
+                    "id": "general_productivity_1",
+                    "label": "Personal Growth",
+                    "message": "What advice would you give about personal development?",
+                    "intent": "advice"
+                }
+            ]
+        },
+        {
+            "topic": "personal_growth",
+            "branches": [
+                {
+                    "id": "general_personal_growth_1",
+                    "label": "Motivation",
+                    "message": "What advice would you give about motivation?",
+                    "intent": "advice"
+                }
+            ]
+        },
+        {
+            "topic": "artificial_intelligence",
+            "branches": [
+                {
+                    "id": "general_artificial_intelligence_1",
+                    "label": "Technology",
+                    "message": "What do you think about technology?",
+                    "intent": "everyday_conversation"
+                }
+            ]
+        },
+        {
+            "topic": "motivation",
+            "branches": [
+                {
+                    "id": "general_motivation_1",
+                    "label": "Productivity",
+                    "message": "What advice would you give about productivity?",
+                    "intent": "advice"
+                }
+            ]
+        },
+        {
+            "topic": "reading",
+            "branches": [
+                {
+                    "id": "general_reading_1",
+                    "label": "Films",
+                    "message": "What do you think about movie?",
+                    "intent": "everyday_conversation"
+                }
+            ]
         }
     ]
 }
